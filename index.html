@@ -6,256 +6,362 @@
   <title>Artemys.io</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --fondo: #eceaf7;
-      --linea: #d9d5ee;
-      --tinta: #1b1a3a;
-      --suave: #4a4973;
-      --indigo: #4b49d1;
-      --indigo-osc: #3837a8;
-      --error: #c0264a;
+      --negro: #0a0a0a;
+      --panel: #131313;
+      --campo: #0c0c0c;
+      --linea: #2a2a2a;
+      --gris: #8c8c8c;
+      --claro: #d9d9d9;
+      --blanco: #f4f4f4;
     }
 
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
 
-    html, body { height: 100%; margin: 0; }
+    html, body { margin: 0; min-height: 100%; }
 
     body {
-      background-color: var(--fondo);
+      background-color: var(--negro);
       background-image:
-        linear-gradient(var(--linea) 1px, transparent 1px),
-        linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
       background-size: 40px 40px;
-      color: var(--tinta);
-      font-family: "Fredoka", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--blanco);
+      font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
       overflow-x: hidden;
     }
 
-    #fondo {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
+    body.sin-cuadricula { background-image: none; }
+
+    #fondo { position: fixed; inset: 0; width: 100%; height: 100%; }
 
     main {
       position: relative;
-      min-height: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 32px 16px 48px;
+    }
+
+    .logo { margin: 0; font-size: 2.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+    .logo span { font-weight: 400; color: var(--gris); }
+
+    .paneles {
+      width: 100%;
+      max-width: 1000px;
       display: grid;
-      place-items: center;
-      padding: 24px;
+      grid-template-columns: minmax(0, 300px) minmax(0, 360px) minmax(0, 300px);
+      gap: 16px;
+      justify-content: center;
+      align-items: start;
     }
 
-    .menu {
-      width: min(100%, 400px);
-      background: rgba(255, 255, 255, 0.88);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-      border-radius: 28px;
-      padding: 36px 28px 28px;
-      text-align: center;
-      box-shadow: 0 18px 50px rgba(27, 26, 58, 0.16);
-    }
+    .derecha { display: flex; flex-direction: column; gap: 16px; }
 
-    h1 {
-      margin: 0;
-      font-size: clamp(2.8rem, 12vw, 3.8rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1;
-    }
-
-    h1 span { font-weight: 500; color: var(--indigo); }
-
-    .lema {
-      margin: 10px 0 26px;
-      font-size: 1.05rem;
-      color: var(--suave);
-    }
-
-    .oculto {
-      position: absolute;
-      width: 1px;
-      height: 1px;
+    .panel {
+      background: rgba(19, 19, 19, 0.94);
+      border: 1px solid var(--linea);
+      border-radius: 14px;
       overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
     }
 
-    input {
-      width: 100%;
+    .tabs { display: flex; border-bottom: 1px solid var(--linea); }
+
+    .tabs button {
+      flex: 1;
       font: inherit;
-      font-size: 1.15rem;
-      padding: 14px 16px;
-      border: 2px solid var(--tinta);
-      border-radius: 14px;
-      background: #fff;
-      color: var(--tinta);
-      text-align: center;
-    }
-
-    input:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
-
-    button {
-      width: 100%;
-      margin-top: 12px;
-      font: inherit;
-      font-size: 1.25rem;
-      font-weight: 700;
-      padding: 14px;
-      border: 0;
-      border-radius: 14px;
-      background: var(--indigo);
-      color: #fff;
-      cursor: pointer;
-      box-shadow: 0 5px 0 var(--indigo-osc);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-
-    button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--indigo-osc); }
-    button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
-
-    .aviso {
-      min-height: 1.4em;
-      margin: 16px 0 0;
       font-size: 0.95rem;
-      color: var(--suave);
+      padding: 14px 8px;
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--gris);
+      cursor: pointer;
     }
 
-    .aviso.error { color: var(--error); }
+    .tabs button:hover { color: var(--claro); }
+    .tabs button.activa { color: var(--blanco); border-bottom-color: var(--blanco); font-weight: 700; }
 
-    .pie {
-      margin: 12px 0 0;
-      font-size: 0.85rem;
-      color: #6d6c92;
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--blanco); outline-offset: 2px; }
+
+    /* Salas */
+    #lista-salas { list-style: none; margin: 0; padding: 0; }
+
+    .sala {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font: inherit;
+      padding: 14px 16px;
+      background: none;
+      border: 0;
+      border-bottom: 1px solid #1d1d1d;
+      color: var(--claro);
+      cursor: pointer;
+      text-align: left;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      button { transition: none; }
+    .sala:hover { background: #1a1a1a; }
+    .sala .cupo { color: var(--gris); }
+    .sala.sel { background: var(--blanco); color: var(--negro); font-weight: 700; }
+    .sala.sel .cupo { color: #444; }
+
+    .nota { margin: 0; padding: 12px 16px; font-size: 0.8rem; color: var(--gris); }
+
+    /* Centro */
+    .vista { padding: 8px 20px 20px; }
+
+    .celula {
+      width: min(220px, 60vw);
+      aspect-ratio: 1;
+      margin: 22px auto 20px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 60px rgba(255, 255, 255, 0.08);
     }
+
+    .nombre-skin { margin: -8px 0 16px; text-align: center; font-size: 0.85rem; color: var(--gris); }
+
+    .fila { display: grid; gap: 8px; margin-bottom: 8px; }
+    .fila.datos { grid-template-columns: 1fr 84px; }
+    .fila.acciones { grid-template-columns: 1fr auto; margin-top: 12px; }
+
+    input[type="text"] {
+      width: 100%;
+      font: inherit;
+      padding: 12px 14px;
+      background: var(--campo);
+      border: 1px solid var(--linea);
+      border-radius: 10px;
+      color: var(--blanco);
+    }
+
+    input::placeholder { color: #666; }
+
+    .boton {
+      font: inherit;
+      font-weight: 700;
+      padding: 13px 18px;
+      border-radius: 10px;
+      border: 1px solid #333;
+      background: #1c1c1c;
+      color: var(--claro);
+      cursor: pointer;
+    }
+
+    .boton:hover { background: #262626; }
+    .boton.principal { background: var(--blanco); color: var(--negro); border-color: var(--blanco); font-size: 1.1rem; }
+    .boton.principal:hover { background: #fff; }
+    .boton:active { transform: translateY(1px); }
+
+    .aviso { min-height: 1.3em; margin: 12px 0 0; font-size: 0.9rem; color: #a8a8a8; text-align: center; }
+    .aviso.error { color: #ff8a8a; }
+
+    .ajuste { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #1d1d1d; }
+    .ajuste input { width: 20px; height: 20px; accent-color: #f4f4f4; }
+
+    .teclas { list-style: none; margin: 0; padding: 0; }
+    .teclas li { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #1d1d1d; }
+    .teclas kbd { font: inherit; font-size: 0.85rem; padding: 2px 10px; border: 1px solid #3a3a3a; border-radius: 6px; background: #1c1c1c; }
+
+    /* Cuenta y skins */
+    .cuenta { padding: 18px; }
+    .cuenta p { margin: 0 0 14px; line-height: 1.4; color: var(--claro); }
+    .cuenta .boton { width: 100%; }
+    .cuenta .aviso { margin-top: 10px; }
+
+    .rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px; }
+
+    .skin {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px solid var(--linea);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .skin:hover { border-color: #777; }
+    .skin[aria-pressed="true"] { border-color: var(--blanco); box-shadow: 0 0 0 3px rgba(255,255,255,0.25); }
+
+    .pie { margin: 0; font-size: 0.8rem; color: var(--gris); }
+
+    @media (max-width: 1000px) {
+      .paneles { grid-template-columns: minmax(0, 420px); }
+      .centro { order: -1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { .boton:active { transform: none; } }
   </style>
 </head>
 <body>
   <canvas id="fondo" aria-hidden="true"></canvas>
 
   <main>
-    <section class="menu">
-      <h1>Artemys<span>.io</span></h1>
-      <p class="lema">Come, crece y domina la arena.</p>
+    <h1 class="logo">Artemys<span>.io</span></h1>
 
-      <form id="formulario" autocomplete="off">
-        <label class="oculto" for="apodo">Tu apodo</label>
-        <input id="apodo" type="text" maxlength="15" placeholder="Tu apodo">
-        <button type="submit">Jugar</button>
-      </form>
+    <div class="paneles">
+      <section class="panel" aria-label="Salas">
+        <div class="tabs" id="regiones">
+          <button class="activa">LATAM</button>
+          <button>NA</button>
+          <button>EU</button>
+        </div>
+        <ul id="lista-salas"></ul>
+        <p class="nota">Salas de ejemplo: aún no hay servidor conectado.</p>
+      </section>
 
-      <p id="aviso" class="aviso" aria-live="polite"></p>
-      <p class="pie">Versión de prueba</p>
-    </section>
+      <section class="panel centro" aria-label="Jugador">
+        <div class="tabs" id="pestanas">
+          <button class="activa" data-vista="vista-jugar">Jugar</button>
+          <button data-vista="vista-ajustes">Ajustes</button>
+          <button data-vista="vista-controles">Controles</button>
+        </div>
+
+        <div class="vista" id="vista-jugar">
+          <div class="celula" id="previa" aria-hidden="true"></div>
+          <p class="nombre-skin" id="nombre-skin"></p>
+          <form id="formulario" autocomplete="off">
+            <div class="fila datos">
+              <input id="apodo" type="text" maxlength="15" placeholder="Tu apodo" aria-label="Tu apodo">
+              <input id="etiqueta" type="text" maxlength="4" placeholder="Tag" aria-label="Etiqueta de clan">
+            </div>
+            <div class="fila acciones">
+              <button class="boton principal" type="submit">Jugar</button>
+              <button class="boton" type="button" id="observar">Observar</button>
+            </div>
+          </form>
+          <p class="aviso" id="aviso" aria-live="polite"></p>
+        </div>
+
+        <div class="vista" id="vista-ajustes" hidden>
+          <label class="ajuste">Fondo animado <input type="checkbox" id="ajuste-animado" checked></label>
+          <label class="ajuste">Mostrar cuadrícula <input type="checkbox" id="ajuste-cuadricula" checked></label>
+        </div>
+
+        <div class="vista" id="vista-controles" hidden>
+          <ul class="teclas">
+            <li>Mover <kbd>Mouse</kbd></li>
+            <li>Dividirte <kbd>Espacio</kbd></li>
+            <li>Expulsar masa <kbd>W</kbd></li>
+          </ul>
+          <p class="nota">Controles provisionales.</p>
+        </div>
+      </section>
+
+      <div class="derecha">
+        <section class="panel cuenta" aria-label="Cuenta">
+          <p>Inicia sesión con Discord para guardar tu progreso.</p>
+          <button class="boton" type="button" id="entrar">Entrar con Discord</button>
+          <p class="aviso" id="aviso-cuenta" aria-live="polite"></p>
+        </section>
+
+        <section class="panel" aria-label="Skins y mejoras">
+          <div class="tabs" id="pestanas-skins">
+            <button class="activa" data-vista="vista-skins">Skins</button>
+            <button data-vista="vista-mejoras">Mejoras</button>
+          </div>
+          <div class="rejilla" id="vista-skins"></div>
+          <p class="nota" id="vista-mejoras" hidden>Aquí irán las mejoras de tu cuenta.</p>
+        </section>
+      </div>
+    </div>
+
+    <p class="pie">Versión de prueba</p>
   </main>
 
   <script>
-    // ---------- Fondo: células que se mueven y se comen entre ellas ----------
-    const lienzo = document.getElementById("fondo");
-    const ctx = lienzo.getContext("2d");
-    const colores = [
-      ["#7c7af0", "#4b49d1"],
-      ["#f58ba3", "#d93b62"],
-      ["#5fd0b8", "#2fb59a"],
-      ["#f8cd6b", "#d99a14"]
+    // ---------- Datos ----------
+    const salas = [["Libre", "0 / 60"], ["Duelo", "0 / 2"], ["Equipos", "0 / 60"], ["Mega", "0 / 120"], ["Instantáneo", "0 / 60"]];
+    const skins = [
+      ["Luna llena", "radial-gradient(circle at 35% 30%, #fff, #cfcfcf 55%, #8c8c8c)"],
+      ["Cuarto", "linear-gradient(90deg, #f2f2f2 50%, #1a1a1a 50%)"],
+      ["Creciente", "radial-gradient(circle at 70% 50%, #0d0d0d 0 46%, transparent 47%), #f0f0f0"],
+      ["Eclipse", "radial-gradient(circle, #000 0 60%, #f5f5f5 64%, #6b6b6b 82%)"],
+      ["Ceniza", "radial-gradient(circle at 40% 35%, #b5b5b5, #5a5a5a)"],
+      ["Grafito", "radial-gradient(circle at 40% 35%, #4a4a4a, #151515)"],
+      ["Niebla", "radial-gradient(circle, #fff, #9a9a9a)"],
+      ["Rayas", "repeating-linear-gradient(45deg, #f2f2f2 0 10px, #222 10px 20px)"],
+      ["Anillo", "radial-gradient(circle, #111 0 45%, #eee 47% 55%, #111 57%)"]
     ];
-    const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let ancho = 0, alto = 0, celulas = [];
 
-    function aleatorio(min, max) { return min + Math.random() * (max - min); }
+    function leer(clave, defecto) { try { return localStorage.getItem(clave) || defecto; } catch (_) { return defecto; } }
+    function guardar(clave, valor) { try { localStorage.setItem(clave, valor); } catch (_) {} }
 
-    function nuevaCelula(grande) {
-      const par = colores[Math.floor(Math.random() * colores.length)];
-      const radio = grande ? aleatorio(38, 68) : aleatorio(8, 17);
-      const v = grande ? 0.35 : 0.6;
-      return {
-        x: aleatorio(0, ancho), y: aleatorio(0, alto),
-        base: radio, r: radio,
-        vx: aleatorio(-v, v), vy: aleatorio(-v, v),
-        relleno: par[0], borde: par[1], grande: grande
-      };
+    let salaActual = Number(leer("artemys_sala", "0"));
+    let skinActual = Number(leer("artemys_skin", "0"));
+
+    // ---------- Pestañas ----------
+    function conectarPestanas(id) {
+      const grupo = document.getElementById(id);
+      const botones = grupo.querySelectorAll("button");
+      botones.forEach(function (boton) {
+        boton.addEventListener("click", function () {
+          botones.forEach(function (b) {
+            b.classList.toggle("activa", b === boton);
+            if (b.dataset.vista) document.getElementById(b.dataset.vista).hidden = (b !== boton);
+          });
+        });
+      });
+    }
+    ["regiones", "pestanas", "pestanas-skins"].forEach(conectarPestanas);
+
+    // ---------- Salas ----------
+    const listaSalas = document.getElementById("lista-salas");
+    function pintarSalas() {
+      listaSalas.innerHTML = "";
+      salas.forEach(function (sala, i) {
+        const item = document.createElement("li");
+        const boton = document.createElement("button");
+        boton.className = "sala" + (i === salaActual ? " sel" : "");
+        const nombre = document.createElement("span");
+        nombre.textContent = sala[0];
+        const cupo = document.createElement("span");
+        cupo.className = "cupo";
+        cupo.textContent = sala[1];
+        boton.append(nombre, cupo);
+        boton.addEventListener("click", function () { salaActual = i; guardar("artemys_sala", i); pintarSalas(); });
+        item.appendChild(boton);
+        listaSalas.appendChild(item);
+      });
+    }
+    pintarSalas();
+
+    // ---------- Skins ----------
+    const previa = document.getElementById("previa");
+    const nombreSkin = document.getElementById("nombre-skin");
+    const rejilla = document.getElementById("vista-skins");
+
+    function aplicarSkin() {
+      previa.style.background = skins[skinActual][1];
+      nombreSkin.textContent = skins[skinActual][0];
+      rejilla.querySelectorAll(".skin").forEach(function (b, i) { b.setAttribute("aria-pressed", i === skinActual); });
     }
 
-    function ajustarLienzo() {
-      const d = window.devicePixelRatio || 1;
-      ancho = window.innerWidth;
-      alto = window.innerHeight;
-      lienzo.width = ancho * d;
-      lienzo.height = alto * d;
-      ctx.setTransform(d, 0, 0, d, 0, 0);
-      if (celulas.length === 0) {
-        for (let i = 0; i < 6; i++) celulas.push(nuevaCelula(true));
-        for (let i = 0; i < 26; i++) celulas.push(nuevaCelula(false));
-      }
-      dibujar();
-    }
+    skins.forEach(function (skin, i) {
+      const boton = document.createElement("button");
+      boton.className = "skin";
+      boton.type = "button";
+      boton.style.background = skin[1];
+      boton.setAttribute("aria-label", "Skin " + skin[0]);
+      boton.addEventListener("click", function () { skinActual = i; guardar("artemys_skin", i); aplicarSkin(); });
+      rejilla.appendChild(boton);
+    });
+    aplicarSkin();
 
-    function mover() {
-      for (const c of celulas) {
-        c.x += c.vx;
-        c.y += c.vy;
-        if (c.x < -c.r) c.x = ancho + c.r; else if (c.x > ancho + c.r) c.x = -c.r;
-        if (c.y < -c.r) c.y = alto + c.r; else if (c.y > alto + c.r) c.y = -c.r;
-        c.r += (c.base - c.r) * 0.003;
-      }
-      for (const a of celulas) {
-        if (!a.grande) continue;
-        for (let i = 0; i < celulas.length; i++) {
-          const b = celulas[i];
-          if (b === a || a.r < b.r * 1.25) continue;
-          if (Math.hypot(a.x - b.x, a.y - b.y) < a.r - b.r * 0.3) {
-            a.r = Math.min(a.base * 1.35, a.r + b.r * 0.12);
-            const nueva = nuevaCelula(b.grande);
-            nueva.x = Math.random() < 0.5 ? -20 : ancho + 20;
-            celulas[i] = nueva;
-          }
-        }
-      }
-    }
-
-    function dibujar() {
-      ctx.clearRect(0, 0, ancho, alto);
-      for (const c of celulas) {
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-        ctx.globalAlpha = 0.9;
-        ctx.fillStyle = c.relleno;
-        ctx.fill();
-        ctx.globalAlpha = 1;
-        ctx.lineWidth = Math.max(3, c.r * 0.08);
-        ctx.strokeStyle = c.borde;
-        ctx.stroke();
-      }
-    }
-
-    function bucle() {
-      mover();
-      dibujar();
-      requestAnimationFrame(bucle);
-    }
-
-    window.addEventListener("resize", ajustarLienzo);
-    ajustarLienzo();
-    if (!reducirMovimiento) requestAnimationFrame(bucle);
-
-    // ---------- Menú: apodo y botón Jugar ----------
-    const formulario = document.getElementById("formulario");
+    // ---------- Formulario ----------
     const campoApodo = document.getElementById("apodo");
+    const campoEtiqueta = document.getElementById("etiqueta");
     const aviso = document.getElementById("aviso");
+    campoApodo.value = leer("artemys_apodo", "");
+    campoEtiqueta.value = leer("artemys_etiqueta", "");
 
-    try {
-      const guardado = localStorage.getItem("artemys_apodo");
-      if (guardado) campoApodo.value = guardado;
-    } catch (_) {}
-
-    formulario.addEventListener("submit", function (evento) {
+    document.getElementById("formulario").addEventListener("submit", function (evento) {
       evento.preventDefault();
       const nombre = campoApodo.value.trim();
       if (!nombre) {
@@ -264,10 +370,79 @@
         campoApodo.focus();
         return;
       }
-      try { localStorage.setItem("artemys_apodo", nombre); } catch (_) {}
+      guardar("artemys_apodo", nombre);
+      guardar("artemys_etiqueta", campoEtiqueta.value.trim());
       aviso.className = "aviso";
       aviso.textContent = "¡Listo, " + nombre + "! El juego se conectará en el próximo paso.";
     });
+
+    document.getElementById("observar").addEventListener("click", function () {
+      aviso.className = "aviso";
+      aviso.textContent = "El modo observador llegará junto con el juego.";
+    });
+
+    document.getElementById("entrar").addEventListener("click", function () {
+      document.getElementById("aviso-cuenta").textContent = "El inicio de sesión llegará más adelante.";
+    });
+
+    // ---------- Ajustes ----------
+    let animado = true;
+    document.getElementById("ajuste-animado").addEventListener("change", function (e) { animado = e.target.checked; });
+    document.getElementById("ajuste-cuadricula").addEventListener("change", function (e) {
+      document.body.classList.toggle("sin-cuadricula", !e.target.checked);
+    });
+
+    // ---------- Fondo: células grises a la deriva ----------
+    const lienzo = document.getElementById("fondo");
+    const ctx = lienzo.getContext("2d");
+    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let ancho = 0, alto = 0;
+    const celulas = [];
+    const azar = function (a, b) { return a + Math.random() * (b - a); };
+
+    function ajustar() {
+      const d = window.devicePixelRatio || 1;
+      ancho = window.innerWidth;
+      alto = window.innerHeight;
+      lienzo.width = ancho * d;
+      lienzo.height = alto * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      if (!celulas.length) {
+        for (let i = 0; i < 16; i++) {
+          celulas.push({ x: azar(0, ancho), y: azar(0, alto), r: azar(18, 90), vx: azar(-0.3, 0.3), vy: azar(-0.3, 0.3) });
+        }
+      }
+      pintar();
+    }
+
+    function pintar() {
+      ctx.clearRect(0, 0, ancho, alto);
+      celulas.forEach(function (c) {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255,0.05)";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(255,255,255,0.1)";
+        ctx.stroke();
+      });
+    }
+
+    function bucle() {
+      if (animado) {
+        celulas.forEach(function (c) {
+          c.x += c.vx; c.y += c.vy;
+          if (c.x < -c.r) c.x = ancho + c.r; else if (c.x > ancho + c.r) c.x = -c.r;
+          if (c.y < -c.r) c.y = alto + c.r; else if (c.y > alto + c.r) c.y = -c.r;
+        });
+        pintar();
+      }
+      requestAnimationFrame(bucle);
+    }
+
+    window.addEventListener("resize", ajustar);
+    ajustar();
+    if (!quieto) requestAnimationFrame(bucle);
   </script>
 </body>
 </html>
