@@ -2,70 +2,135 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mi juego IO – Hola mundo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Artemys.io</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --fondo: #e6f3ef;
-      --tinta: #12343b;
-      --celula: #2fb59a;
-      --celula-oscura: #1f8a74;
+      --fondo: #eceaf7;
+      --linea: #d9d5ee;
+      --tinta: #1b1a3a;
+      --suave: #4a4973;
+      --indigo: #4b49d1;
+      --indigo-osc: #3837a8;
+      --error: #c0264a;
     }
 
     * { box-sizing: border-box; }
 
+    html, body { height: 100%; margin: 0; }
+
     body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: var(--fondo);
+      background-color: var(--fondo);
+      background-image:
+        linear-gradient(var(--linea) 1px, transparent 1px),
+        linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+      background-size: 40px 40px;
       color: var(--tinta);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      padding: 24px;
+      font-family: "Fredoka", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    #fondo {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
     }
 
     main {
-      text-align: center;
-      max-width: 520px;
+      position: relative;
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 24px;
     }
 
-    .celula {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 28px;
-      border-radius: 50%;
-      background: var(--celula);
-      border: 6px solid var(--celula-oscura);
+    .menu {
+      width: min(100%, 400px);
+      background: rgba(255, 255, 255, 0.88);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 36px 28px 28px;
+      text-align: center;
+      box-shadow: 0 18px 50px rgba(27, 26, 58, 0.16);
     }
 
     h1 {
-      font-size: clamp(2.2rem, 7vw, 3.4rem);
-      margin: 0 0 12px;
-      line-height: 1.1;
+      margin: 0;
+      font-size: clamp(2.8rem, 12vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
     }
 
-    p {
-      font-size: 1.1rem;
-      line-height: 1.5;
-      margin: 0 0 28px;
+    h1 span { font-weight: 500; color: var(--indigo); }
+
+    .lema {
+      margin: 10px 0 26px;
+      font-size: 1.05rem;
+      color: var(--suave);
     }
+
+    .oculto {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    input {
+      width: 100%;
+      font: inherit;
+      font-size: 1.15rem;
+      padding: 14px 16px;
+      border: 2px solid var(--tinta);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--tinta);
+      text-align: center;
+    }
+
+    input:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
 
     button {
+      width: 100%;
+      margin-top: 12px;
       font: inherit;
-      font-weight: 600;
-      color: #fff;
-      background: var(--tinta);
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 14px;
       border: 0;
-      border-radius: 999px;
-      padding: 14px 28px;
+      border-radius: 14px;
+      background: var(--indigo);
+      color: #fff;
       cursor: pointer;
-      transition: transform 0.12s ease;
+      box-shadow: 0 5px 0 var(--indigo-osc);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
-    button:hover { transform: scale(1.04); }
-    button:active { transform: scale(0.97); }
-    button:focus-visible { outline: 3px solid var(--celula); outline-offset: 3px; }
+    button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--indigo-osc); }
+    button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+    .aviso {
+      min-height: 1.4em;
+      margin: 16px 0 0;
+      font-size: 0.95rem;
+      color: var(--suave);
+    }
+
+    .aviso.error { color: var(--error); }
+
+    .pie {
+      margin: 12px 0 0;
+      font-size: 0.85rem;
+      color: #6d6c92;
+    }
 
     @media (prefers-reduced-motion: reduce) {
       button { transition: none; }
@@ -73,21 +138,135 @@
   </style>
 </head>
 <body>
+  <canvas id="fondo" aria-hidden="true"></canvas>
+
   <main>
-    <div class="celula" aria-hidden="true"></div>
-    <h1>¡Hola mundo!</h1>
-    <p id="mensaje">La página funciona. Pulsa el botón para comprobar que JavaScript también.</p>
-    <button id="boton" type="button">Probar JavaScript</button>
+    <section class="menu">
+      <h1>Artemys<span>.io</span></h1>
+      <p class="lema">Come, crece y domina la arena.</p>
+
+      <form id="formulario" autocomplete="off">
+        <label class="oculto" for="apodo">Tu apodo</label>
+        <input id="apodo" type="text" maxlength="15" placeholder="Tu apodo">
+        <button type="submit">Jugar</button>
+      </form>
+
+      <p id="aviso" class="aviso" aria-live="polite"></p>
+      <p class="pie">Versión de prueba</p>
+    </section>
   </main>
 
   <script>
-    const boton = document.getElementById("boton");
-    const mensaje = document.getElementById("mensaje");
-    let clics = 0;
+    // ---------- Fondo: células que se mueven y se comen entre ellas ----------
+    const lienzo = document.getElementById("fondo");
+    const ctx = lienzo.getContext("2d");
+    const colores = [
+      ["#7c7af0", "#4b49d1"],
+      ["#f58ba3", "#d93b62"],
+      ["#5fd0b8", "#2fb59a"],
+      ["#f8cd6b", "#d99a14"]
+    ];
+    const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let ancho = 0, alto = 0, celulas = [];
 
-    boton.addEventListener("click", () => {
-      clics++;
-      mensaje.textContent = "JavaScript funciona. Has pulsado el botón " + clics + (clics === 1 ? " vez." : " veces.");
+    function aleatorio(min, max) { return min + Math.random() * (max - min); }
+
+    function nuevaCelula(grande) {
+      const par = colores[Math.floor(Math.random() * colores.length)];
+      const radio = grande ? aleatorio(38, 68) : aleatorio(8, 17);
+      const v = grande ? 0.35 : 0.6;
+      return {
+        x: aleatorio(0, ancho), y: aleatorio(0, alto),
+        base: radio, r: radio,
+        vx: aleatorio(-v, v), vy: aleatorio(-v, v),
+        relleno: par[0], borde: par[1], grande: grande
+      };
+    }
+
+    function ajustarLienzo() {
+      const d = window.devicePixelRatio || 1;
+      ancho = window.innerWidth;
+      alto = window.innerHeight;
+      lienzo.width = ancho * d;
+      lienzo.height = alto * d;
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      if (celulas.length === 0) {
+        for (let i = 0; i < 6; i++) celulas.push(nuevaCelula(true));
+        for (let i = 0; i < 26; i++) celulas.push(nuevaCelula(false));
+      }
+      dibujar();
+    }
+
+    function mover() {
+      for (const c of celulas) {
+        c.x += c.vx;
+        c.y += c.vy;
+        if (c.x < -c.r) c.x = ancho + c.r; else if (c.x > ancho + c.r) c.x = -c.r;
+        if (c.y < -c.r) c.y = alto + c.r; else if (c.y > alto + c.r) c.y = -c.r;
+        c.r += (c.base - c.r) * 0.003;
+      }
+      for (const a of celulas) {
+        if (!a.grande) continue;
+        for (let i = 0; i < celulas.length; i++) {
+          const b = celulas[i];
+          if (b === a || a.r < b.r * 1.25) continue;
+          if (Math.hypot(a.x - b.x, a.y - b.y) < a.r - b.r * 0.3) {
+            a.r = Math.min(a.base * 1.35, a.r + b.r * 0.12);
+            const nueva = nuevaCelula(b.grande);
+            nueva.x = Math.random() < 0.5 ? -20 : ancho + 20;
+            celulas[i] = nueva;
+          }
+        }
+      }
+    }
+
+    function dibujar() {
+      ctx.clearRect(0, 0, ancho, alto);
+      for (const c of celulas) {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.globalAlpha = 0.9;
+        ctx.fillStyle = c.relleno;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = Math.max(3, c.r * 0.08);
+        ctx.strokeStyle = c.borde;
+        ctx.stroke();
+      }
+    }
+
+    function bucle() {
+      mover();
+      dibujar();
+      requestAnimationFrame(bucle);
+    }
+
+    window.addEventListener("resize", ajustarLienzo);
+    ajustarLienzo();
+    if (!reducirMovimiento) requestAnimationFrame(bucle);
+
+    // ---------- Menú: apodo y botón Jugar ----------
+    const formulario = document.getElementById("formulario");
+    const campoApodo = document.getElementById("apodo");
+    const aviso = document.getElementById("aviso");
+
+    try {
+      const guardado = localStorage.getItem("artemys_apodo");
+      if (guardado) campoApodo.value = guardado;
+    } catch (_) {}
+
+    formulario.addEventListener("submit", function (evento) {
+      evento.preventDefault();
+      const nombre = campoApodo.value.trim();
+      if (!nombre) {
+        aviso.className = "aviso error";
+        aviso.textContent = "Escribe un apodo para jugar.";
+        campoApodo.focus();
+        return;
+      }
+      try { localStorage.setItem("artemys_apodo", nombre); } catch (_) {}
+      aviso.className = "aviso";
+      aviso.textContent = "¡Listo, " + nombre + "! El juego se conectará en el próximo paso.";
     });
   </script>
 </body>
