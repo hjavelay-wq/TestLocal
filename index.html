@@ -1,448 +1,431 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-tema="oscuro">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Artemys.io</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --negro: #0a0a0a;
-      --panel: #131313;
-      --campo: #0c0c0c;
-      --linea: #2a2a2a;
-      --gris: #8c8c8c;
-      --claro: #d9d9d9;
-      --blanco: #f4f4f4;
-    }
-
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-
-    html, body { margin: 0; min-height: 100%; }
-
-    body {
-      background-color: var(--negro);
-      background-image:
-        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
-      color: var(--blanco);
-      font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-      overflow-x: hidden;
-    }
-
-    body.sin-cuadricula { background-image: none; }
-
-    #fondo { position: fixed; inset: 0; width: 100%; height: 100%; }
-
-    main {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      padding: 32px 16px 48px;
-    }
-
-    .logo { margin: 0; font-size: 2.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
-    .logo span { font-weight: 400; color: var(--gris); }
-
-    .paneles {
-      width: 100%;
-      max-width: 1000px;
-      display: grid;
-      grid-template-columns: minmax(0, 300px) minmax(0, 360px) minmax(0, 300px);
-      gap: 16px;
-      justify-content: center;
-      align-items: start;
-    }
-
-    .derecha { display: flex; flex-direction: column; gap: 16px; }
-
-    .panel {
-      background: rgba(19, 19, 19, 0.94);
-      border: 1px solid var(--linea);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .tabs { display: flex; border-bottom: 1px solid var(--linea); }
-
-    .tabs button {
-      flex: 1;
-      font: inherit;
-      font-size: 0.95rem;
-      padding: 14px 8px;
-      background: none;
-      border: 0;
-      border-bottom: 2px solid transparent;
-      color: var(--gris);
-      cursor: pointer;
-    }
-
-    .tabs button:hover { color: var(--claro); }
-    .tabs button.activa { color: var(--blanco); border-bottom-color: var(--blanco); font-weight: 700; }
-
-    button:focus-visible, input:focus-visible { outline: 2px solid var(--blanco); outline-offset: 2px; }
-
-    /* Salas */
-    #lista-salas { list-style: none; margin: 0; padding: 0; }
-
-    .sala {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      font: inherit;
-      padding: 14px 16px;
-      background: none;
-      border: 0;
-      border-bottom: 1px solid #1d1d1d;
-      color: var(--claro);
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .sala:hover { background: #1a1a1a; }
-    .sala .cupo { color: var(--gris); }
-    .sala.sel { background: var(--blanco); color: var(--negro); font-weight: 700; }
-    .sala.sel .cupo { color: #444; }
-
-    .nota { margin: 0; padding: 12px 16px; font-size: 0.8rem; color: var(--gris); }
-
-    /* Centro */
-    .vista { padding: 8px 20px 20px; }
-
-    .celula {
-      width: min(220px, 60vw);
-      aspect-ratio: 1;
-      margin: 22px auto 20px;
-      border-radius: 50%;
-      border: 4px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 0 60px rgba(255, 255, 255, 0.08);
-    }
-
-    .nombre-skin { margin: -8px 0 16px; text-align: center; font-size: 0.85rem; color: var(--gris); }
-
-    .fila { display: grid; gap: 8px; margin-bottom: 8px; }
-    .fila.datos { grid-template-columns: 1fr 84px; }
-    .fila.acciones { grid-template-columns: 1fr auto; margin-top: 12px; }
-
-    input[type="text"] {
-      width: 100%;
-      font: inherit;
-      padding: 12px 14px;
-      background: var(--campo);
-      border: 1px solid var(--linea);
-      border-radius: 10px;
-      color: var(--blanco);
-    }
-
-    input::placeholder { color: #666; }
-
-    .boton {
-      font: inherit;
-      font-weight: 700;
-      padding: 13px 18px;
-      border-radius: 10px;
-      border: 1px solid #333;
-      background: #1c1c1c;
-      color: var(--claro);
-      cursor: pointer;
-    }
-
-    .boton:hover { background: #262626; }
-    .boton.principal { background: var(--blanco); color: var(--negro); border-color: var(--blanco); font-size: 1.1rem; }
-    .boton.principal:hover { background: #fff; }
-    .boton:active { transform: translateY(1px); }
-
-    .aviso { min-height: 1.3em; margin: 12px 0 0; font-size: 0.9rem; color: #a8a8a8; text-align: center; }
-    .aviso.error { color: #ff8a8a; }
-
-    .ajuste { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #1d1d1d; }
-    .ajuste input { width: 20px; height: 20px; accent-color: #f4f4f4; }
-
-    .teclas { list-style: none; margin: 0; padding: 0; }
-    .teclas li { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #1d1d1d; }
-    .teclas kbd { font: inherit; font-size: 0.85rem; padding: 2px 10px; border: 1px solid #3a3a3a; border-radius: 6px; background: #1c1c1c; }
-
-    /* Cuenta y skins */
-    .cuenta { padding: 18px; }
-    .cuenta p { margin: 0 0 14px; line-height: 1.4; color: var(--claro); }
-    .cuenta .boton { width: 100%; }
-    .cuenta .aviso { margin-top: 10px; }
-
-    .rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px; }
-
-    .skin {
-      aspect-ratio: 1;
-      border-radius: 50%;
-      border: 2px solid var(--linea);
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .skin:hover { border-color: #777; }
-    .skin[aria-pressed="true"] { border-color: var(--blanco); box-shadow: 0 0 0 3px rgba(255,255,255,0.25); }
-
-    .pie { margin: 0; font-size: 0.8rem; color: var(--gris); }
-
-    @media (max-width: 1000px) {
-      .paneles { grid-template-columns: minmax(0, 420px); }
-      .centro { order: -1; }
-    }
-
-    @media (prefers-reduced-motion: reduce) { .boton:active { transform: none; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Artemys.io</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#0a0a0a;--panel:rgba(19,19,19,.94);--campo:#0c0c0c;--linea:#2a2a2a;--texto:#f4f4f4;--texto2:#d0d0d0;--gris:#8c8c8c;--hover:#1c1c1c;--rej:rgba(255,255,255,.04)}
+:root[data-tema="grafito"]{--fondo:#1d1d20;--panel:rgba(40,40,44,.95);--campo:#1b1b1e;--linea:#3e3e44;--gris:#9a9a9f;--hover:#333338;--rej:rgba(255,255,255,.05)}
+:root[data-tema="claro"]{--fondo:#ebebeb;--panel:rgba(255,255,255,.95);--campo:#f2f2f2;--linea:#d0d0d0;--texto:#121212;--texto2:#333;--gris:#6a6a6a;--hover:#e6e6e6;--rej:rgba(0,0,0,.06)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background-color:var(--fondo);background-image:linear-gradient(var(--rej) 1px,transparent 1px),linear-gradient(90deg,var(--rej) 1px,transparent 1px);background-size:40px 40px;color:var(--texto);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+body.sin-cuadricula{background-image:none}
+#fondo{position:fixed;inset:0;width:100%;height:100%}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
+.app{position:relative;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:16px 24px 20px}
+.barra{display:flex;justify-content:space-between;align-items:center}
+.logo{margin:0;font-size:2.2rem;font-weight:700;letter-spacing:-.02em;line-height:1}
+.logo span{font-weight:400;color:var(--gris)}
+.iconos{display:flex;gap:8px}
+.ib{width:46px;height:46px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--linea);border-radius:12px;cursor:pointer}
+.ib:hover{background:var(--hover)}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.paneles{flex:1;min-height:0;display:grid;grid-template-columns:300px 360px 320px;gap:16px;justify-content:center;align-content:center;align-items:center}
+.panel{background:var(--panel);border:1px solid var(--linea);border-radius:14px;overflow:hidden}
+.derecha{display:flex;flex-direction:column;gap:16px}
+.tabs{display:flex;border-bottom:1px solid var(--linea)}
+.tabs button{flex:1;padding:13px 8px;background:none;border:0;border-bottom:2px solid transparent;color:var(--gris);cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--texto2)}
+.tabs button.activa{color:var(--texto);border-bottom-color:var(--texto);font-weight:700}
+.sala{width:100%;display:flex;justify-content:space-between;padding:13px 16px;background:none;border:0;border-bottom:1px solid var(--linea);color:var(--texto2);cursor:pointer;text-align:left}
+.sala:hover{background:var(--hover)}
+.sala i{font-style:normal;color:var(--gris)}
+.sala.sel{background:var(--texto);color:var(--fondo);font-weight:700}
+.sala.sel i{color:var(--fondo);opacity:.65}
+#lista-salas{list-style:none;margin:0;padding:0}
+.nota{margin:0;padding:12px 16px;font-size:.8rem;color:var(--gris)}
+.centro{padding:20px}
+.celula{width:min(200px,26vh);aspect-ratio:1;margin:0 auto 12px;border-radius:50%;border:4px solid rgba(255,255,255,.28);box-shadow:0 0 50px rgba(0,0,0,.25)}
+.nombre-skin{margin:0 0 14px;text-align:center;font-size:.85rem;color:var(--gris)}
+.fila{display:grid;gap:8px;margin-bottom:8px}
+.datos{grid-template-columns:1fr 84px}
+.acciones{grid-template-columns:1fr auto;margin-top:12px}
+input[type=text]{width:100%;padding:12px 14px;background:var(--campo);border:1px solid var(--linea);border-radius:10px}
+input::placeholder{color:var(--gris)}
+.boton{padding:12px 16px;border-radius:10px;border:1px solid var(--linea);background:var(--hover);color:var(--texto2);font-weight:700;cursor:pointer}
+.boton:hover{filter:brightness(1.2)}
+.boton.principal{background:var(--texto);color:var(--fondo);border-color:var(--texto);font-size:1.1rem}
+.boton:disabled{opacity:.4;cursor:default}
+.aviso{min-height:1.3em;margin:10px 0 0;font-size:.9rem;color:var(--gris);text-align:center}
+.aviso.error{color:#ff8a8a}
+.cuenta{padding:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.cuenta p{margin:0;flex:1 1 100%;line-height:1.4;color:var(--texto2);font-size:.95rem}
+.cuenta span{color:var(--texto2)}
+.redes{display:flex;gap:8px}
+.red{width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:10px;cursor:pointer}
+.red:hover{filter:brightness(1.12)}
+.red svg{width:26px;height:26px}
+.discord{background:#5865f2}.google{background:#ea4335}.facebook{background:#1877f2}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px}
+.skin{aspect-ratio:1;border-radius:50%;border:2px solid var(--linea);padding:0;cursor:pointer}
+.skin:hover{border-color:var(--gris)}
+.skin[aria-pressed="true"]{border-color:var(--texto);box-shadow:0 0 0 3px var(--linea)}
+/* Ventanas */
+#velo{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal{position:relative;width:min(440px,100%);max-height:86vh;background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.modal.ancha{width:min(720px,100%)}
+.modal h2{margin:0 0 14px;font-size:1.4rem}
+.cerrar{position:absolute;top:-12px;right:-12px;width:34px;height:34px;border-radius:50%;border:0;background:#f4f4f4;color:#0a0a0a;font-size:1.3rem;line-height:1;cursor:pointer}
+.cuerpo{overflow-y:auto;min-height:0}
+.grupo{background:var(--campo);border:1px solid var(--linea);border-radius:10px;margin-bottom:12px}
+.grupo h3{margin:0;padding:12px 14px;font-size:1rem;border-bottom:1px solid var(--linea)}
+.fa{display:flex;align-items:center;gap:12px;padding:11px 14px}
+.fa.v{flex-direction:column;align-items:stretch;gap:6px}
+.cab{display:flex;justify-content:space-between;color:var(--texto2)}
+input[type=range]{width:100%;accent-color:var(--texto)}
+.int{appearance:none;-webkit-appearance:none;flex:none;width:42px;height:22px;border-radius:11px;background:var(--linea);position:relative;cursor:pointer}
+.int::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--gris);transition:left .15s}
+.int:checked{background:var(--texto)}
+.int:checked::after{left:23px;background:var(--fondo)}
+.tecla{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;color:var(--texto2)}
+.tecla button{min-width:96px;padding:8px 10px;background:var(--fondo);border:1px solid var(--linea);border-radius:8px;cursor:pointer}
+.temas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tema{padding:0;border:2px solid var(--linea);border-radius:12px;overflow:hidden;cursor:pointer;background:none;text-align:center}
+.tema[aria-pressed="true"]{border-color:var(--texto)}
+.tema div{height:72px;display:grid;place-items:center;font-weight:700}
+.tema span{display:block;padding:8px;font-size:.9rem}
+.cab-replay{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.cab-replay h2{margin:0}.cab-replay p{margin:2px 0 0;color:var(--gris);font-size:.85rem}
+.acc{display:flex;gap:8px;flex-wrap:wrap}
+.vacio{text-align:center;padding:48px 16px}
+.vacio h3{margin:0 0 8px;font-size:1.2rem}.vacio p{margin:6px 0;color:var(--texto2)}.vacio small{color:var(--gris)}
+kbd{padding:1px 8px;border:1px solid var(--texto);border-radius:6px;font:inherit}
+.rank{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--linea);color:var(--texto2)}
+.rank b{color:var(--gris);font-weight:500;width:32px}.rank span{flex:1}
+.temp{margin:0;padding:10px 14px;font-size:.85rem;color:var(--gris)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;max-width:90vw;padding:10px 16px;border-radius:10px;background:var(--texto);color:var(--fondo);opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.ver{opacity:1}
+@media (max-width:1060px),(max-height:620px){
+html,body{overflow-y:auto}
+.app{height:auto;min-height:100vh}
+.paneles{grid-template-columns:minmax(0,420px)}
+.centro{order:-1}
+}
+@media (prefers-reduced-motion:reduce){.int::after,#toast{transition:none}}
+</style>
 </head>
 <body>
-  <canvas id="fondo" aria-hidden="true"></canvas>
+<canvas id="fondo" aria-hidden="true"></canvas>
 
-  <main>
+<div class="app">
+  <header class="barra">
     <h1 class="logo">Artemys<span>.io</span></h1>
+    <nav class="iconos" aria-label="Menú">
+      <button class="ib" data-modal="m-ajustes" aria-label="Ajustes" title="Ajustes"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+      <button class="ib" data-modal="m-temas" aria-label="Temas" title="Temas"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.400-4-8-9-8z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10.500" cy="7" r="1"/><circle cx="15.500" cy="7.500" r="1"/></svg></button>
+      <button class="ib" data-modal="m-controles" aria-label="Controles" title="Controles"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></button>
+      <button class="ib" data-modal="m-replays" aria-label="Replays" title="Replays"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></button>
+      <button class="ib" data-modal="m-top" aria-label="Top" title="Top"><svg class="ico" viewBox="0 0 24 24"><path d="M4 21v-8h5v8M9.500 21V4h5v17M15 21v-5h5v5"/></svg></button>
+    </nav>
+  </header>
 
-    <div class="paneles">
-      <section class="panel" aria-label="Salas">
-        <div class="tabs" id="regiones">
-          <button class="activa">LATAM</button>
-          <button>NA</button>
-          <button>EU</button>
+  <main class="paneles">
+    <section class="panel" aria-label="Salas">
+      <div class="tabs" id="regiones"><button class="activa">LATAM</button><button>NA</button><button>EU</button></div>
+      <ul id="lista-salas"></ul>
+      <p class="nota">Salas de ejemplo: aún no hay servidor conectado.</p>
+    </section>
+
+    <section class="panel centro centro" aria-label="Jugador">
+      <div class="celula" id="previa" aria-hidden="true"></div>
+      <p class="nombre-skin" id="nombre-skin"></p>
+      <form id="formulario" autocomplete="off">
+        <div class="fila datos">
+          <input id="apodo" type="text" maxlength="15" placeholder="Tu apodo" aria-label="Tu apodo">
+          <input id="etiqueta" type="text" maxlength="4" placeholder="Tag" aria-label="Etiqueta de clan">
         </div>
-        <ul id="lista-salas"></ul>
-        <p class="nota">Salas de ejemplo: aún no hay servidor conectado.</p>
-      </section>
-
-      <section class="panel centro" aria-label="Jugador">
-        <div class="tabs" id="pestanas">
-          <button class="activa" data-vista="vista-jugar">Jugar</button>
-          <button data-vista="vista-ajustes">Ajustes</button>
-          <button data-vista="vista-controles">Controles</button>
+        <div class="fila acciones">
+          <button class="boton principal" type="submit">Jugar</button>
+          <button class="boton" type="button" id="observar">Observar</button>
         </div>
+      </form>
+      <p class="aviso" id="aviso" aria-live="polite"></p>
+    </section>
 
-        <div class="vista" id="vista-jugar">
-          <div class="celula" id="previa" aria-hidden="true"></div>
-          <p class="nombre-skin" id="nombre-skin"></p>
-          <form id="formulario" autocomplete="off">
-            <div class="fila datos">
-              <input id="apodo" type="text" maxlength="15" placeholder="Tu apodo" aria-label="Tu apodo">
-              <input id="etiqueta" type="text" maxlength="4" placeholder="Tag" aria-label="Etiqueta de clan">
-            </div>
-            <div class="fila acciones">
-              <button class="boton principal" type="submit">Jugar</button>
-              <button class="boton" type="button" id="observar">Observar</button>
-            </div>
-          </form>
-          <p class="aviso" id="aviso" aria-live="polite"></p>
-        </div>
-
-        <div class="vista" id="vista-ajustes" hidden>
-          <label class="ajuste">Fondo animado <input type="checkbox" id="ajuste-animado" checked></label>
-          <label class="ajuste">Mostrar cuadrícula <input type="checkbox" id="ajuste-cuadricula" checked></label>
-        </div>
-
-        <div class="vista" id="vista-controles" hidden>
-          <ul class="teclas">
-            <li>Mover <kbd>Mouse</kbd></li>
-            <li>Dividirte <kbd>Espacio</kbd></li>
-            <li>Expulsar masa <kbd>W</kbd></li>
-          </ul>
-          <p class="nota">Controles provisionales.</p>
+    <div class="derecha">
+      <section class="panel cuenta" aria-label="Cuenta">
+        <p>Inicia sesión para guardar tu progreso y tus skins.</p>
+        <span>Entrar con</span>
+        <div class="redes">
+          <button class="red discord" data-red="Discord" aria-label="Entrar con Discord"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5.200 5.600C7 4.500 9.300 4 12 4s5 .5 6.800 1.600c1.700 2.900 2.500 6 2.300 9.800-1.400 1.100-2.900 1.900-4.400 2.400l-.9-1.500c-1 .4-2.300.6-3.800.6s-2.800-.2-3.800-.6l-.9 1.500c-1.500-.5-3-1.300-4.400-2.400-.2-3.800.6-6.900 2.300-9.800z"/><circle cx="8.800" cy="12" r="1.700" fill="#5865f2"/><circle cx="15.200" cy="12" r="1.700" fill="#5865f2"/></svg></button>
+          <button class="red google" data-red="Google" aria-label="Entrar con Google"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.200"><path d="M17.700 6.300A8 8 0 1 0 20 12h-8"/></svg></button>
+          <button class="red facebook" data-red="Facebook" aria-label="Entrar con Facebook"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13.500 21v-8h2.700l.5-3.200h-3.200V7.900c0-.9.4-1.600 1.700-1.600h1.600V3.500c-.3 0-1.200-.1-2.300-.1-2.400 0-3.900 1.400-3.900 4v2.400H7.800V13h2.800v8z"/></svg></button>
         </div>
       </section>
+      <section class="panel" aria-label="Skins y mejoras">
+        <div class="tabs" id="pestanas-skins"><button class="activa" data-vista="vista-skins">Skins</button><button data-vista="vista-mejoras">Mejoras</button></div>
+        <div class="rejilla" id="vista-skins"></div>
+        <p class="nota" id="vista-mejoras" hidden>Aquí irán las mejoras de tu cuenta.</p>
+      </section>
+    </div>
+  </main>
+</div>
 
-      <div class="derecha">
-        <section class="panel cuenta" aria-label="Cuenta">
-          <p>Inicia sesión con Discord para guardar tu progreso.</p>
-          <button class="boton" type="button" id="entrar">Entrar con Discord</button>
-          <p class="aviso" id="aviso-cuenta" aria-live="polite"></p>
-        </section>
-
-        <section class="panel" aria-label="Skins y mejoras">
-          <div class="tabs" id="pestanas-skins">
-            <button class="activa" data-vista="vista-skins">Skins</button>
-            <button data-vista="vista-mejoras">Mejoras</button>
-          </div>
-          <div class="rejilla" id="vista-skins"></div>
-          <p class="nota" id="vista-mejoras" hidden>Aquí irán las mejoras de tu cuenta.</p>
-        </section>
+<div id="velo" hidden>
+  <section class="modal" id="m-ajustes" role="dialog" aria-modal="true" aria-label="Ajustes" hidden>
+    <button class="cerrar" aria-label="Cerrar">×</button>
+    <h2>Ajustes</h2>
+    <div class="cuerpo">
+      <div class="grupo"><h3>Menú</h3>
+        <label class="fa"><input type="checkbox" class="int" data-clave="animado" checked>Fondo animado</label>
+        <label class="fa"><input type="checkbox" class="int" data-clave="cuadricula" checked>Mostrar cuadrícula</label>
+      </div>
+      <div class="grupo"><h3>Gráficos</h3>
+        <label class="fa"><input type="checkbox" class="int" data-clave="gpu" checked>Renderizado por GPU</label>
+        <div class="fa v"><div class="cab"><span>Resolución</span><output></output></div><input type="range" data-clave="resolucion" data-u="%" min="25" max="100" value="100"></div>
+        <label class="fa"><input type="checkbox" class="int" data-clave="suavizado" checked>Suavizado de bordes</label>
+        <div class="fa v"><div class="cab"><span>Retraso de dibujo</span><output></output></div><input type="range" data-clave="retraso" data-u="ms" min="0" max="300" value="120"></div>
+        <label class="fa"><input type="checkbox" class="int" data-clave="latencia">Baja latencia</label>
+        <label class="fa"><input type="checkbox" class="int" data-clave="comer" checked>Animación al comer</label>
+      </div>
+      <div class="grupo"><h3>Juego</h3>
+        <label class="fa"><input type="checkbox" class="int" data-clave="reaparecer">Reaparecer automático</label>
+        <label class="fa"><input type="checkbox" class="int" data-clave="descongelar" checked>Descongelar al mover el mouse</label>
+        <div class="fa v"><div class="cab"><span>Duración de replay</span><output></output></div><input type="range" data-clave="duracion" data-u="s" min="2" max="20" value="8"></div>
       </div>
     </div>
+  </section>
 
-    <p class="pie">Versión de prueba</p>
-  </main>
+  <section class="modal" id="m-temas" role="dialog" aria-modal="true" aria-label="Temas" hidden>
+    <button class="cerrar" aria-label="Cerrar">×</button>
+    <h2>Temas</h2>
+    <div class="temas" id="lista-temas"></div>
+  </section>
 
-  <script>
-    // ---------- Datos ----------
-    const salas = [["Libre", "0 / 60"], ["Duelo", "0 / 2"], ["Equipos", "0 / 60"], ["Mega", "0 / 120"], ["Instantáneo", "0 / 60"]];
-    const skins = [
-      ["Luna llena", "radial-gradient(circle at 35% 30%, #fff, #cfcfcf 55%, #8c8c8c)"],
-      ["Cuarto", "linear-gradient(90deg, #f2f2f2 50%, #1a1a1a 50%)"],
-      ["Creciente", "radial-gradient(circle at 70% 50%, #0d0d0d 0 46%, transparent 47%), #f0f0f0"],
-      ["Eclipse", "radial-gradient(circle, #000 0 60%, #f5f5f5 64%, #6b6b6b 82%)"],
-      ["Ceniza", "radial-gradient(circle at 40% 35%, #b5b5b5, #5a5a5a)"],
-      ["Grafito", "radial-gradient(circle at 40% 35%, #4a4a4a, #151515)"],
-      ["Niebla", "radial-gradient(circle, #fff, #9a9a9a)"],
-      ["Rayas", "repeating-linear-gradient(45deg, #f2f2f2 0 10px, #222 10px 20px)"],
-      ["Anillo", "radial-gradient(circle, #111 0 45%, #eee 47% 55%, #111 57%)"]
-    ];
+  <section class="modal" id="m-controles" role="dialog" aria-modal="true" aria-label="Controles" hidden>
+    <button class="cerrar" aria-label="Cerrar">×</button>
+    <h2>Controles</h2>
+    <div class="cuerpo" id="lista-teclas"></div>
+  </section>
 
-    function leer(clave, defecto) { try { return localStorage.getItem(clave) || defecto; } catch (_) { return defecto; } }
-    function guardar(clave, valor) { try { localStorage.setItem(clave, valor); } catch (_) {} }
+  <section class="modal ancha" id="m-replays" role="dialog" aria-modal="true" aria-label="Replays" hidden>
+    <button class="cerrar" aria-label="Cerrar">×</button>
+    <div class="cab-replay">
+      <div><h2>Replays</h2><p>Sin replays</p></div>
+      <div class="acc">
+        <button class="boton pronto">Importar</button><button class="boton pronto">Nueva carpeta</button>
+        <button class="boton" disabled>Descargar todo</button><button class="boton" disabled>Eliminar todo</button>
+      </div>
+    </div>
+    <div class="vacio">
+      <h3>Aún no hay replays</h3>
+      <p>Presiona <kbd id="tecla-replay">R</kbd> en el juego para guardar los últimos 8 segundos.</p>
+      <small>Los replays se guardan solo en este navegador: descarga los que quieras conservar.</small>
+    </div>
+  </section>
 
-    let salaActual = Number(leer("artemys_sala", "0"));
-    let skinActual = Number(leer("artemys_skin", "0"));
+  <section class="modal" id="m-top" role="dialog" aria-modal="true" aria-label="Top" hidden>
+    <button class="cerrar" aria-label="Cerrar">×</button>
+    <div class="tabs" id="temporadas"><button>Todas</button><button class="activa">Temporada 1</button></div>
+    <div class="tabs" id="modos"><button class="activa">Total</button><button>Libre</button><button>Duelo</button><button>Equipos</button></div>
+    <p class="temp">1 – 30 nov 2026 · Termina en 2 días</p>
+    <div class="cuerpo" id="lista-top"></div>
+    <p class="temp">Clasificación de ejemplo hasta que el juego esté en línea.</p>
+  </section>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 
-    // ---------- Pestañas ----------
-    function conectarPestanas(id) {
-      const grupo = document.getElementById(id);
-      const botones = grupo.querySelectorAll("button");
-      botones.forEach(function (boton) {
-        boton.addEventListener("click", function () {
-          botones.forEach(function (b) {
-            b.classList.toggle("activa", b === boton);
-            if (b.dataset.vista) document.getElementById(b.dataset.vista).hidden = (b !== boton);
-          });
-        });
-      });
-    }
-    ["regiones", "pestanas", "pestanas-skins"].forEach(conectarPestanas);
+<script>
+const $ = (id) => document.getElementById(id);
+const leer = (k, d) => { try { return localStorage.getItem(k) || d; } catch (_) { return d; } };
+const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+let reloj;
+function avisar(t) { const e = $("toast"); e.textContent = t; e.classList.add("ver"); clearTimeout(reloj); reloj = setTimeout(() => e.classList.remove("ver"), 2800); }
 
-    // ---------- Salas ----------
-    const listaSalas = document.getElementById("lista-salas");
-    function pintarSalas() {
-      listaSalas.innerHTML = "";
-      salas.forEach(function (sala, i) {
-        const item = document.createElement("li");
-        const boton = document.createElement("button");
-        boton.className = "sala" + (i === salaActual ? " sel" : "");
-        const nombre = document.createElement("span");
-        nombre.textContent = sala[0];
-        const cupo = document.createElement("span");
-        cupo.className = "cupo";
-        cupo.textContent = sala[1];
-        boton.append(nombre, cupo);
-        boton.addEventListener("click", function () { salaActual = i; guardar("artemys_sala", i); pintarSalas(); });
-        item.appendChild(boton);
-        listaSalas.appendChild(item);
-      });
-    }
-    pintarSalas();
+// Pestañas
+function pestanas(id) {
+  const bs = $(id).querySelectorAll("button");
+  bs.forEach((b) => b.addEventListener("click", () => bs.forEach((x) => {
+    x.classList.toggle("activa", x === b);
+    if (x.dataset.vista) $(x.dataset.vista).hidden = x !== b;
+  })));
+}
+["regiones", "pestanas-skins", "temporadas", "modos"].forEach(pestanas);
 
-    // ---------- Skins ----------
-    const previa = document.getElementById("previa");
-    const nombreSkin = document.getElementById("nombre-skin");
-    const rejilla = document.getElementById("vista-skins");
+// Salas
+const salas = [["Libre", "0 / 60"], ["Duelo", "0 / 2"], ["Equipos", "0 / 60"], ["Mega", "0 / 120"], ["Instantáneo", "0 / 60"]];
+let sala = Number(leer("artemys_sala", "0"));
+function pintarSalas() {
+  const ul = $("lista-salas"); ul.innerHTML = "";
+  salas.forEach((s, i) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.className = "sala" + (i === sala ? " sel" : "");
+    const n = document.createElement("span"); n.textContent = s[0];
+    const c = document.createElement("i"); c.textContent = s[1];
+    b.append(n, c);
+    b.onclick = () => { sala = i; guardar("artemys_sala", i); pintarSalas(); };
+    li.appendChild(b); ul.appendChild(li);
+  });
+}
+pintarSalas();
 
-    function aplicarSkin() {
-      previa.style.background = skins[skinActual][1];
-      nombreSkin.textContent = skins[skinActual][0];
-      rejilla.querySelectorAll(".skin").forEach(function (b, i) { b.setAttribute("aria-pressed", i === skinActual); });
-    }
+// Skins de colores
+const skins = [
+  ["Aurora", "linear-gradient(135deg,#4ade80,#22d3ee,#6366f1)"],
+  ["Atardecer", "linear-gradient(135deg,#f97316,#ec4899)"],
+  ["Océano", "radial-gradient(circle at 35% 30%,#67e8f9,#0ea5e9 55%,#1e3a8a)"],
+  ["Lima", "radial-gradient(circle at 35% 30%,#d9f99d,#84cc16 60%,#3f6212)"],
+  ["Fuego", "radial-gradient(circle at 35% 30%,#fde047,#f97316 55%,#b91c1c)"],
+  ["Violeta", "radial-gradient(circle at 35% 30%,#e9d5ff,#a855f7 55%,#4c1d95)"],
+  ["Cereza", "radial-gradient(circle at 35% 30%,#fda4af,#e11d48 60%,#881337)"],
+  ["Menta", "radial-gradient(circle at 35% 30%,#a7f3d0,#10b981 60%,#065f46)"],
+  ["Dúo", "linear-gradient(90deg,#1e3a8a 50%,#fbbf24 50%)"],
+  ["Arcoíris", "conic-gradient(#ef4444,#f59e0b,#eab308,#22c55e,#06b6d4,#6366f1,#d946ef,#ef4444)"],
+  ["Luna", "radial-gradient(circle at 35% 30%,#fff,#d4d4d8 55%,#71717a)"],
+  ["Eclipse", "radial-gradient(circle,#000 0 60%,#fbbf24 64%,#f97316 80%)"]
+];
+let skin = Number(leer("artemys_skin", "0"));
+function aplicarSkin() {
+  $("previa").style.background = skins[skin][1];
+  $("nombre-skin").textContent = skins[skin][0];
+  document.querySelectorAll(".skin").forEach((b, i) => b.setAttribute("aria-pressed", i === skin));
+}
+skins.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.className = "skin"; b.type = "button"; b.style.background = s[1];
+  b.setAttribute("aria-label", "Skin " + s[0]);
+  b.onclick = () => { skin = i; guardar("artemys_skin", i); aplicarSkin(); };
+  $("vista-skins").appendChild(b);
+});
+aplicarSkin();
 
-    skins.forEach(function (skin, i) {
-      const boton = document.createElement("button");
-      boton.className = "skin";
-      boton.type = "button";
-      boton.style.background = skin[1];
-      boton.setAttribute("aria-label", "Skin " + skin[0]);
-      boton.addEventListener("click", function () { skinActual = i; guardar("artemys_skin", i); aplicarSkin(); });
-      rejilla.appendChild(boton);
+// Formulario y login
+$("apodo").value = leer("artemys_apodo", "");
+$("etiqueta").value = leer("artemys_etiqueta", "");
+$("formulario").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const n = $("apodo").value.trim(), a = $("aviso");
+  if (!n) { a.className = "aviso error"; a.textContent = "Escribe un apodo para jugar."; $("apodo").focus(); return; }
+  guardar("artemys_apodo", n); guardar("artemys_etiqueta", $("etiqueta").value.trim());
+  a.className = "aviso"; a.textContent = "¡Listo, " + n + "! El juego se conectará en el próximo paso.";
+});
+$("observar").onclick = () => avisar("El modo observador llegará junto con el juego.");
+document.querySelectorAll(".red").forEach((b) => b.onclick = () => avisar("Entrar con " + b.dataset.red + " se activará cuando el juego tenga servidor."));
+document.querySelectorAll(".pronto").forEach((b) => b.onclick = () => avisar("Disponible cuando el juego esté listo."));
+
+// Ventanas
+function cerrar() { $("velo").hidden = true; document.querySelectorAll(".modal").forEach((m) => m.hidden = true); }
+document.querySelectorAll("[data-modal]").forEach((b) => b.onclick = () => {
+  document.querySelectorAll(".modal").forEach((m) => m.hidden = true);
+  $("velo").hidden = false; $(b.dataset.modal).hidden = false;
+  $(b.dataset.modal).querySelector(".cerrar").focus();
+});
+document.querySelectorAll(".cerrar").forEach((b) => b.onclick = cerrar);
+$("velo").addEventListener("click", (e) => { if (e.target === $("velo")) cerrar(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
+
+// Ajustes
+let ajustes = {};
+try { ajustes = JSON.parse(leer("artemys_ajustes", "{}")); } catch (_) {}
+let animado = true;
+function efectos() { animado = ajustes.animado !== false; document.body.classList.toggle("sin-cuadricula", ajustes.cuadricula === false); }
+document.querySelectorAll("[data-clave]").forEach((el) => {
+  const k = el.dataset.clave, ch = el.type === "checkbox";
+  if (k in ajustes) { if (ch) el.checked = ajustes[k]; else el.value = ajustes[k]; }
+  const salida = el.parentElement.querySelector("output");
+  const mostrar = () => { if (salida) salida.textContent = el.value + el.dataset.u; };
+  mostrar();
+  el.addEventListener("input", () => { ajustes[k] = ch ? el.checked : Number(el.value); guardar("artemys_ajustes", JSON.stringify(ajustes)); mostrar(); efectos(); });
+});
+efectos();
+
+// Temas
+const temas = [["oscuro", "Oscuro", "#0a0a0a", "#f4f4f4"], ["grafito", "Grafito", "#1d1d20", "#f1f1f1"], ["claro", "Claro", "#ebebeb", "#121212"]];
+function aplicarTema(t) {
+  document.documentElement.dataset.tema = t; guardar("artemys_tema", t);
+  document.querySelectorAll(".tema").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === t));
+}
+temas.forEach((t) => {
+  const b = document.createElement("button");
+  b.className = "tema"; b.dataset.t = t[0];
+  const v = document.createElement("div"); v.style.background = t[2]; v.style.color = t[3]; v.textContent = "Aa";
+  const n = document.createElement("span"); n.textContent = t[1];
+  b.append(v, n); b.onclick = () => aplicarTema(t[0]); $("lista-temas").appendChild(b);
+});
+aplicarTema(leer("artemys_tema", "oscuro"));
+
+// Controles
+const grupos = [
+  ["Juego", [["alimentar", "Alimentar", "Ninguna"], ["continuo", "Alimentar continuo", "W"], ["reaparecer", "Reaparecer", "N"], ["auto", "Reaparecer automático", "Ninguna"], ["detener", "Detener movimiento", "Ninguna"], ["bloqueo", "Bloquear observador", "Q"], ["replay", "Guardar replay", "R"]]],
+  ["División", [["dividir", "Dividir", "Espacio"], ["doble", "Doble división", "Ninguna"], ["cuadruple", "Cuádruple división", "Ninguna"]]]
+];
+let teclas = {};
+try { teclas = JSON.parse(leer("artemys_teclas", "{}")); } catch (_) {}
+grupos.forEach((g) => {
+  const caja = document.createElement("div"), t = document.createElement("h3");
+  caja.className = "grupo"; t.textContent = g[0]; caja.appendChild(t);
+  g[1].forEach((f) => {
+    const fila = document.createElement("div"), n = document.createElement("span"), b = document.createElement("button");
+    fila.className = "tecla"; n.textContent = f[1]; b.type = "button"; b.textContent = teclas[f[0]] || f[2];
+    b.onclick = () => {
+      b.textContent = "Presiona una tecla…";
+      const esperar = (ev) => {
+        ev.preventDefault(); ev.stopPropagation();
+        const k = ev.key;
+        const v = k === "Escape" || k === "Backspace" || k === "Delete" ? "Ninguna" : k === " " ? "Espacio" : k.length === 1 ? k.toUpperCase() : k;
+        teclas[f[0]] = v; b.textContent = v; guardar("artemys_teclas", JSON.stringify(teclas));
+        if (f[0] === "replay") $("tecla-replay").textContent = v;
+        document.removeEventListener("keydown", esperar, true);
+      };
+      document.addEventListener("keydown", esperar, true);
+    };
+    fila.append(n, b); caja.appendChild(fila);
+  });
+  $("lista-teclas").appendChild(caja);
+});
+if (teclas.replay) $("tecla-replay").textContent = teclas.replay;
+
+// Top
+for (let i = 1; i <= 8; i++) {
+  const f = document.createElement("div"); f.className = "rank";
+  f.innerHTML = "<b>" + i + ".</b><span>—</span><span style='flex:none'>0 XP</span>";
+  $("lista-top").appendChild(f);
+}
+
+// Fondo de células de colores
+const lienzo = $("fondo"), ctx = lienzo.getContext("2d");
+const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tonos = ["99,102,241", "236,72,153", "16,185,129", "245,158,11", "6,182,212", "239,68,68"];
+const celulas = [];
+let ancho = 0, alto = 0;
+const azar = (a, b) => a + Math.random() * (b - a);
+function ajustar() {
+  const d = window.devicePixelRatio || 1;
+  ancho = innerWidth; alto = innerHeight;
+  lienzo.width = ancho * d; lienzo.height = alto * d;
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  if (!celulas.length) for (let i = 0; i < 16; i++) celulas.push({ x: azar(0, ancho), y: azar(0, alto), r: azar(20, 90), vx: azar(-.3, .3), vy: azar(-.3, .3), c: tonos[i % tonos.length] });
+  pintar();
+}
+function pintar() {
+  ctx.clearRect(0, 0, ancho, alto);
+  celulas.forEach((c) => {
+    ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(" + c.c + ",.14)"; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = "rgba(" + c.c + ",.3)"; ctx.stroke();
+  });
+}
+function bucle() {
+  if (animado) {
+    celulas.forEach((c) => {
+      c.x += c.vx; c.y += c.vy;
+      if (c.x < -c.r) c.x = ancho + c.r; else if (c.x > ancho + c.r) c.x = -c.r;
+      if (c.y < -c.r) c.y = alto + c.r; else if (c.y > alto + c.r) c.y = -c.r;
     });
-    aplicarSkin();
-
-    // ---------- Formulario ----------
-    const campoApodo = document.getElementById("apodo");
-    const campoEtiqueta = document.getElementById("etiqueta");
-    const aviso = document.getElementById("aviso");
-    campoApodo.value = leer("artemys_apodo", "");
-    campoEtiqueta.value = leer("artemys_etiqueta", "");
-
-    document.getElementById("formulario").addEventListener("submit", function (evento) {
-      evento.preventDefault();
-      const nombre = campoApodo.value.trim();
-      if (!nombre) {
-        aviso.className = "aviso error";
-        aviso.textContent = "Escribe un apodo para jugar.";
-        campoApodo.focus();
-        return;
-      }
-      guardar("artemys_apodo", nombre);
-      guardar("artemys_etiqueta", campoEtiqueta.value.trim());
-      aviso.className = "aviso";
-      aviso.textContent = "¡Listo, " + nombre + "! El juego se conectará en el próximo paso.";
-    });
-
-    document.getElementById("observar").addEventListener("click", function () {
-      aviso.className = "aviso";
-      aviso.textContent = "El modo observador llegará junto con el juego.";
-    });
-
-    document.getElementById("entrar").addEventListener("click", function () {
-      document.getElementById("aviso-cuenta").textContent = "El inicio de sesión llegará más adelante.";
-    });
-
-    // ---------- Ajustes ----------
-    let animado = true;
-    document.getElementById("ajuste-animado").addEventListener("change", function (e) { animado = e.target.checked; });
-    document.getElementById("ajuste-cuadricula").addEventListener("change", function (e) {
-      document.body.classList.toggle("sin-cuadricula", !e.target.checked);
-    });
-
-    // ---------- Fondo: células grises a la deriva ----------
-    const lienzo = document.getElementById("fondo");
-    const ctx = lienzo.getContext("2d");
-    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let ancho = 0, alto = 0;
-    const celulas = [];
-    const azar = function (a, b) { return a + Math.random() * (b - a); };
-
-    function ajustar() {
-      const d = window.devicePixelRatio || 1;
-      ancho = window.innerWidth;
-      alto = window.innerHeight;
-      lienzo.width = ancho * d;
-      lienzo.height = alto * d;
-      ctx.setTransform(d, 0, 0, d, 0, 0);
-      if (!celulas.length) {
-        for (let i = 0; i < 16; i++) {
-          celulas.push({ x: azar(0, ancho), y: azar(0, alto), r: azar(18, 90), vx: azar(-0.3, 0.3), vy: azar(-0.3, 0.3) });
-        }
-      }
-      pintar();
-    }
-
-    function pintar() {
-      ctx.clearRect(0, 0, ancho, alto);
-      celulas.forEach(function (c) {
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255,255,255,0.05)";
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = "rgba(255,255,255,0.1)";
-        ctx.stroke();
-      });
-    }
-
-    function bucle() {
-      if (animado) {
-        celulas.forEach(function (c) {
-          c.x += c.vx; c.y += c.vy;
-          if (c.x < -c.r) c.x = ancho + c.r; else if (c.x > ancho + c.r) c.x = -c.r;
-          if (c.y < -c.r) c.y = alto + c.r; else if (c.y > alto + c.r) c.y = -c.r;
-        });
-        pintar();
-      }
-      requestAnimationFrame(bucle);
-    }
-
-    window.addEventListener("resize", ajustar);
-    ajustar();
-    if (!quieto) requestAnimationFrame(bucle);
-  </script>
+    pintar();
+  }
+  requestAnimationFrame(bucle);
+}
+addEventListener("resize", ajustar);
+ajustar();
+if (!quieto) requestAnimationFrame(bucle);
+</script>
 </body>
 </html>
