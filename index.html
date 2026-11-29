@@ -1,105 +1,107 @@
 <!DOCTYPE html>
-<html lang="es" data-tema="oscuro">
+<html lang="en" data-tema="oscuro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Artemys.io</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--fondo:#0a0a0a;--panel:rgba(19,19,19,.94);--campo:#0c0c0c;--linea:#2a2a2a;--texto:#f4f4f4;--texto2:#d0d0d0;--gris:#8c8c8c;--hover:#1c1c1c;--rej:rgba(255,255,255,.04)}
-:root[data-tema="grafito"]{--fondo:#1d1d20;--panel:rgba(40,40,44,.95);--campo:#1b1b1e;--linea:#3e3e44;--gris:#9a9a9f;--hover:#333338;--rej:rgba(255,255,255,.05)}
-:root[data-tema="claro"]{--fondo:#ebebeb;--panel:rgba(255,255,255,.95);--campo:#f2f2f2;--linea:#d0d0d0;--texto:#121212;--texto2:#333;--gris:#6a6a6a;--hover:#e6e6e6;--rej:rgba(0,0,0,.06)}
+:root{--fondo:#0a0a0a;--panel:rgba(255,255,255,.04);--modal:#131313;--campo:rgba(255,255,255,.04);--linea:rgba(255,255,255,.1);--texto:#f2f2f2;--texto2:#c4c4c4;--gris:#8a8a8a;--hover:rgba(255,255,255,.07);--rej:rgba(255,255,255,.04);--orbe:.3}
+:root[data-tema="grafito"]{--fondo:#1c1c1f;--panel:rgba(255,255,255,.05);--modal:#26262a;--linea:rgba(255,255,255,.12);--gris:#9a9a9f;--orbe:.25}
+:root[data-tema="claro"]{--fondo:#ececec;--panel:rgba(255,255,255,.72);--modal:#fafafa;--campo:rgba(0,0,0,.04);--linea:rgba(0,0,0,.12);--texto:#121212;--texto2:#3a3a3a;--gris:#6a6a6a;--hover:rgba(0,0,0,.06);--rej:rgba(0,0,0,.06);--orbe:.2}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden}
-body{background-color:var(--fondo);background-image:linear-gradient(var(--rej) 1px,transparent 1px),linear-gradient(90deg,var(--rej) 1px,transparent 1px);background-size:40px 40px;color:var(--texto);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
-body.sin-cuadricula{background-image:none}
-#fondo{position:fixed;inset:0;width:100%;height:100%}
+body{background-color:var(--fondo);background-image:radial-gradient(ellipse 70% 50% at 50% -10%,rgba(255,255,255,.07),transparent 70%);color:var(--texto);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px}
+body.con-rejilla{background-image:linear-gradient(var(--rej) 1px,transparent 1px),linear-gradient(90deg,var(--rej) 1px,transparent 1px);background-size:40px 40px}
+.orbes{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.orbes i{position:absolute;width:var(--t);height:var(--t);border-radius:50%;background:radial-gradient(circle,var(--c),transparent 68%);opacity:var(--orbe);filter:blur(30px)}
 button,input{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
-.app{position:relative;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:16px 24px 20px}
+.app{position:relative;z-index:1;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:20px 32px 24px}
 .barra{display:flex;justify-content:space-between;align-items:center}
-.logo{margin:0;font-size:2.2rem;font-weight:700;letter-spacing:-.02em;line-height:1}
-.logo span{font-weight:400;color:var(--gris)}
+.logo{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:2.5rem;letter-spacing:.01em;line-height:1}
+.logo span{font-style:italic;font-weight:500;color:var(--gris)}
 .iconos{display:flex;gap:8px}
-.ib{width:46px;height:46px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--linea);border-radius:12px;cursor:pointer}
-.ib:hover{background:var(--hover)}
-.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.paneles{flex:1;min-height:0;display:grid;grid-template-columns:300px 360px 320px;gap:16px;justify-content:center;align-content:center;align-items:center}
-.panel{background:var(--panel);border:1px solid var(--linea);border-radius:14px;overflow:hidden}
-.derecha{display:flex;flex-direction:column;gap:16px}
+.ib{width:44px;height:44px;display:grid;place-items:center;background:none;border:1px solid var(--linea);border-radius:12px;color:var(--texto2);cursor:pointer;transition:background-color .15s,color .15s}
+.ib:hover{background:var(--hover);color:var(--texto)}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.paneles{flex:1;min-height:0;display:grid;grid-template-columns:300px 360px 320px;gap:20px;justify-content:center;align-content:center;align-items:center}
+.panel{background:var(--panel);border:1px solid var(--linea);border-radius:14px;overflow:hidden;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.derecha{display:flex;flex-direction:column;gap:20px}
 .tabs{display:flex;border-bottom:1px solid var(--linea)}
-.tabs button{flex:1;padding:13px 8px;background:none;border:0;border-bottom:2px solid transparent;color:var(--gris);cursor:pointer;white-space:nowrap}
+.tabs button{flex:1;padding:14px 8px;background:none;border:0;border-bottom:2px solid transparent;color:var(--gris);cursor:pointer;white-space:nowrap;font-weight:500;transition:color .15s}
 .tabs button:hover{color:var(--texto2)}
-.tabs button.activa{color:var(--texto);border-bottom-color:var(--texto);font-weight:700}
-.sala{width:100%;display:flex;justify-content:space-between;padding:13px 16px;background:none;border:0;border-bottom:1px solid var(--linea);color:var(--texto2);cursor:pointer;text-align:left}
+.tabs button.activa{color:var(--texto);border-bottom-color:var(--texto)}
+#lista-salas{list-style:none;margin:0;padding:0}
+.sala{width:100%;display:flex;justify-content:space-between;padding:14px 18px;background:none;border:0;border-bottom:1px solid var(--linea);color:var(--texto2);cursor:pointer;text-align:left;transition:background-color .15s}
 .sala:hover{background:var(--hover)}
 .sala i{font-style:normal;color:var(--gris)}
 .sala.sel{background:var(--texto);color:var(--fondo);font-weight:700}
-.sala.sel i{color:var(--fondo);opacity:.65}
-#lista-salas{list-style:none;margin:0;padding:0}
-.nota{margin:0;padding:12px 16px;font-size:.8rem;color:var(--gris)}
-.centro{padding:20px}
-.celula{width:min(200px,26vh);aspect-ratio:1;margin:0 auto 12px;border-radius:50%;border:4px solid rgba(255,255,255,.28);box-shadow:0 0 50px rgba(0,0,0,.25)}
-.nombre-skin{margin:0 0 14px;text-align:center;font-size:.85rem;color:var(--gris)}
-.fila{display:grid;gap:8px;margin-bottom:8px}
-.datos{grid-template-columns:1fr 84px}
-.acciones{grid-template-columns:1fr auto;margin-top:12px}
+.sala.sel i{color:var(--fondo);opacity:.6}
+.nota{margin:0;padding:12px 18px;font-size:.8rem;color:var(--gris)}
+.centro{padding:28px 24px 24px}
+.celula{width:min(190px,25vh);aspect-ratio:1;margin:0 auto 14px;border-radius:50%;border:3px solid rgba(255,255,255,.2)}
+.nombre-skin{margin:0 0 20px;text-align:center;font-size:.85rem;color:var(--gris)}
+.fila{display:grid;gap:8px}
+.datos{grid-template-columns:1fr 84px;margin-bottom:10px}
+.acciones{grid-template-columns:1fr auto}
 input[type=text]{width:100%;padding:12px 14px;background:var(--campo);border:1px solid var(--linea);border-radius:10px}
 input::placeholder{color:var(--gris)}
-.boton{padding:12px 16px;border-radius:10px;border:1px solid var(--linea);background:var(--hover);color:var(--texto2);font-weight:700;cursor:pointer}
-.boton:hover{filter:brightness(1.2)}
-.boton.principal{background:var(--texto);color:var(--fondo);border-color:var(--texto);font-size:1.1rem}
+.boton{padding:12px 18px;border-radius:10px;border:1px solid var(--linea);background:var(--hover);color:var(--texto2);font-weight:500;cursor:pointer;transition:background-color .15s}
+.boton:hover{background:var(--linea)}
+.boton.principal{background:var(--texto);color:var(--fondo);border-color:var(--texto);font-weight:700;font-size:1rem}
+.boton.principal:hover{opacity:.9}
 .boton:disabled{opacity:.4;cursor:default}
-.aviso{min-height:1.3em;margin:10px 0 0;font-size:.9rem;color:var(--gris);text-align:center}
+.aviso{min-height:1.3em;margin:12px 0 0;font-size:.88rem;color:var(--gris);text-align:center}
 .aviso.error{color:#ff8a8a}
-.cuenta{padding:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.cuenta p{margin:0;flex:1 1 100%;line-height:1.4;color:var(--texto2);font-size:.95rem}
-.cuenta span{color:var(--texto2)}
+.cuenta{padding:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.cuenta p{margin:0;flex:1 1 100%;line-height:1.45;color:var(--texto2)}
+.cuenta span{color:var(--gris);font-size:.9rem}
 .redes{display:flex;gap:8px}
-.red{width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:10px;cursor:pointer}
-.red:hover{filter:brightness(1.12)}
-.red svg{width:26px;height:26px}
+.red{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;cursor:pointer;transition:opacity .15s}
+.red:hover{opacity:.88}
+.red svg{width:25px;height:25px}
 .discord{background:#5865f2}.google{background:#ea4335}.facebook{background:#1877f2}
-.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px}
-.skin{aspect-ratio:1;border-radius:50%;border:2px solid var(--linea);padding:0;cursor:pointer}
-.skin:hover{border-color:var(--gris)}
-.skin[aria-pressed="true"]{border-color:var(--texto);box-shadow:0 0 0 3px var(--linea)}
-/* Ventanas */
-#velo{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.modal{position:relative;width:min(440px,100%);max-height:86vh;background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:18px}
+.skin{aspect-ratio:1;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer;outline:1px solid var(--linea);outline-offset:0}
+.skin:hover{outline-color:var(--gris)}
+.skin[aria-pressed="true"]{border-color:var(--fondo);outline:2px solid var(--texto)}
+#velo{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal{position:relative;width:min(440px,100%);max-height:86vh;background:var(--modal);border:1px solid var(--linea);border-radius:16px;padding:22px;display:flex;flex-direction:column}
 .modal.ancha{width:min(720px,100%)}
-.modal h2{margin:0 0 14px;font-size:1.4rem}
-.cerrar{position:absolute;top:-12px;right:-12px;width:34px;height:34px;border-radius:50%;border:0;background:#f4f4f4;color:#0a0a0a;font-size:1.3rem;line-height:1;cursor:pointer}
+.modal h2{margin:0 0 16px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.7rem;font-weight:600}
+.cerrar{position:absolute;top:-12px;right:-12px;width:32px;height:32px;border-radius:50%;border:0;background:var(--texto);color:var(--fondo);font-size:1.2rem;line-height:1;cursor:pointer}
 .cuerpo{overflow-y:auto;min-height:0}
 .grupo{background:var(--campo);border:1px solid var(--linea);border-radius:10px;margin-bottom:12px}
-.grupo h3{margin:0;padding:12px 14px;font-size:1rem;border-bottom:1px solid var(--linea)}
-.fa{display:flex;align-items:center;gap:12px;padding:11px 14px}
+.grupo h3{margin:0;padding:12px 14px;font-size:.95rem;font-weight:700;border-bottom:1px solid var(--linea)}
+.fa{display:flex;align-items:center;gap:12px;padding:11px 14px;color:var(--texto2)}
 .fa.v{flex-direction:column;align-items:stretch;gap:6px}
-.cab{display:flex;justify-content:space-between;color:var(--texto2)}
+.cab{display:flex;justify-content:space-between}
 input[type=range]{width:100%;accent-color:var(--texto)}
-.int{appearance:none;-webkit-appearance:none;flex:none;width:42px;height:22px;border-radius:11px;background:var(--linea);position:relative;cursor:pointer}
-.int::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--gris);transition:left .15s}
+.int{appearance:none;-webkit-appearance:none;flex:none;width:40px;height:22px;border-radius:11px;background:var(--linea);position:relative;cursor:pointer}
+.int::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--gris)}
 .int:checked{background:var(--texto)}
-.int:checked::after{left:23px;background:var(--fondo)}
+.int:checked::after{left:21px;background:var(--fondo)}
 .tecla{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;color:var(--texto2)}
-.tecla button{min-width:96px;padding:8px 10px;background:var(--fondo);border:1px solid var(--linea);border-radius:8px;cursor:pointer}
+.tecla button{min-width:100px;padding:8px 10px;background:var(--fondo);border:1px solid var(--linea);border-radius:8px;cursor:pointer}
 .temas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .tema{padding:0;border:2px solid var(--linea);border-radius:12px;overflow:hidden;cursor:pointer;background:none;text-align:center}
 .tema[aria-pressed="true"]{border-color:var(--texto)}
-.tema div{height:72px;display:grid;place-items:center;font-weight:700}
+.tema div{height:72px;display:grid;place-items:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.6rem;font-weight:600}
 .tema span{display:block;padding:8px;font-size:.9rem}
 .cab-replay{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px}
 .cab-replay h2{margin:0}.cab-replay p{margin:2px 0 0;color:var(--gris);font-size:.85rem}
 .acc{display:flex;gap:8px;flex-wrap:wrap}
 .vacio{text-align:center;padding:48px 16px}
-.vacio h3{margin:0 0 8px;font-size:1.2rem}.vacio p{margin:6px 0;color:var(--texto2)}.vacio small{color:var(--gris)}
+.vacio h3{margin:0 0 8px;font-size:1.1rem}.vacio p{margin:6px 0;color:var(--texto2)}.vacio small{color:var(--gris)}
 kbd{padding:1px 8px;border:1px solid var(--texto);border-radius:6px;font:inherit}
 .rank{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--linea);color:var(--texto2)}
 .rank b{color:var(--gris);font-weight:500;width:32px}.rank span{flex:1}
-.temp{margin:0;padding:10px 14px;font-size:.85rem;color:var(--gris)}
+.temp{margin:0;padding:10px 4px;font-size:.85rem;color:var(--gris)}
+.modal>.tabs{margin:0 0 0}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;max-width:90vw;padding:10px 16px;border-radius:10px;background:var(--texto);color:var(--fondo);opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.ver{opacity:1}
 @media (max-width:1060px),(max-height:620px){
@@ -108,126 +110,132 @@ html,body{overflow-y:auto}
 .paneles{grid-template-columns:minmax(0,420px)}
 .centro{order:-1}
 }
-@media (prefers-reduced-motion:reduce){.int::after,#toast{transition:none}}
+@media (prefers-reduced-motion:reduce){#toast,.ib,.red,.tabs button,.sala,.boton{transition:none}}
 </style>
 </head>
 <body>
-<canvas id="fondo" aria-hidden="true"></canvas>
+<div class="orbes" aria-hidden="true">
+  <i style="--c:#6366f1;--t:380px;left:4%;top:8%"></i>
+  <i style="--c:#ec4899;--t:320px;right:6%;top:4%"></i>
+  <i style="--c:#10b981;--t:340px;left:12%;bottom:2%"></i>
+  <i style="--c:#f59e0b;--t:380px;right:10%;bottom:6%"></i>
+  <i style="--c:#06b6d4;--t:300px;left:46%;bottom:-10%"></i>
+</div>
 
 <div class="app">
   <header class="barra">
     <h1 class="logo">Artemys<span>.io</span></h1>
-    <nav class="iconos" aria-label="Menú">
-      <button class="ib" data-modal="m-ajustes" aria-label="Ajustes" title="Ajustes"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
-      <button class="ib" data-modal="m-temas" aria-label="Temas" title="Temas"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.400-4-8-9-8z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10.500" cy="7" r="1"/><circle cx="15.500" cy="7.500" r="1"/></svg></button>
-      <button class="ib" data-modal="m-controles" aria-label="Controles" title="Controles"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></button>
+    <nav class="iconos" aria-label="Menu">
+      <button class="ib" data-modal="m-ajustes" aria-label="Settings" title="Settings"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+      <button class="ib" data-modal="m-temas" aria-label="Themes" title="Themes"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></button>
+      <button class="ib" data-modal="m-controles" aria-label="Controls" title="Controls"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></button>
       <button class="ib" data-modal="m-replays" aria-label="Replays" title="Replays"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></button>
-      <button class="ib" data-modal="m-top" aria-label="Top" title="Top"><svg class="ico" viewBox="0 0 24 24"><path d="M4 21v-8h5v8M9.500 21V4h5v17M15 21v-5h5v5"/></svg></button>
+      <button class="ib" data-modal="m-top" aria-label="Top" title="Top"><svg class="ico" viewBox="0 0 24 24"><path d="M4 21v-8h5v8M9.5 21V4h5v17M15 21v-5h5v5"/></svg></button>
     </nav>
   </header>
 
   <main class="paneles">
-    <section class="panel" aria-label="Salas">
+    <section class="panel" aria-label="Rooms">
       <div class="tabs" id="regiones"><button class="activa">LATAM</button><button>NA</button><button>EU</button></div>
       <ul id="lista-salas"></ul>
-      <p class="nota">Salas de ejemplo: aún no hay servidor conectado.</p>
+      <p class="nota">Sample rooms: no server connected yet.</p>
     </section>
 
-    <section class="panel centro centro" aria-label="Jugador">
+    <section class="panel centro" aria-label="Player">
       <div class="celula" id="previa" aria-hidden="true"></div>
       <p class="nombre-skin" id="nombre-skin"></p>
       <form id="formulario" autocomplete="off">
         <div class="fila datos">
-          <input id="apodo" type="text" maxlength="15" placeholder="Tu apodo" aria-label="Tu apodo">
-          <input id="etiqueta" type="text" maxlength="4" placeholder="Tag" aria-label="Etiqueta de clan">
+          <input id="apodo" type="text" maxlength="15" placeholder="Nickname" aria-label="Nickname">
+          <input id="etiqueta" type="text" maxlength="4" placeholder="Tag" aria-label="Clan tag">
         </div>
         <div class="fila acciones">
-          <button class="boton principal" type="submit">Jugar</button>
-          <button class="boton" type="button" id="observar">Observar</button>
+          <button class="boton principal" type="submit">Play</button>
+          <button class="boton" type="button" id="observar">Spectate</button>
         </div>
       </form>
       <p class="aviso" id="aviso" aria-live="polite"></p>
     </section>
 
     <div class="derecha">
-      <section class="panel cuenta" aria-label="Cuenta">
-        <p>Inicia sesión para guardar tu progreso y tus skins.</p>
-        <span>Entrar con</span>
+      <section class="panel cuenta" aria-label="Account">
+        <p>Sign in to save your progress and skins.</p>
+        <span>Sign in with</span>
         <div class="redes">
-          <button class="red discord" data-red="Discord" aria-label="Entrar con Discord"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5.200 5.600C7 4.500 9.300 4 12 4s5 .5 6.800 1.600c1.700 2.900 2.500 6 2.300 9.800-1.400 1.100-2.900 1.900-4.400 2.400l-.9-1.500c-1 .4-2.300.6-3.800.6s-2.800-.2-3.800-.6l-.9 1.500c-1.500-.5-3-1.300-4.400-2.400-.2-3.800.6-6.900 2.300-9.800z"/><circle cx="8.800" cy="12" r="1.700" fill="#5865f2"/><circle cx="15.200" cy="12" r="1.700" fill="#5865f2"/></svg></button>
-          <button class="red google" data-red="Google" aria-label="Entrar con Google"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.200"><path d="M17.700 6.300A8 8 0 1 0 20 12h-8"/></svg></button>
-          <button class="red facebook" data-red="Facebook" aria-label="Entrar con Facebook"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13.500 21v-8h2.700l.5-3.200h-3.200V7.900c0-.9.4-1.600 1.700-1.600h1.600V3.500c-.3 0-1.200-.1-2.300-.1-2.400 0-3.900 1.400-3.900 4v2.400H7.800V13h2.800v8z"/></svg></button>
+          <button class="red discord" data-red="Discord" aria-label="Sign in with Discord"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5.2 5.6C7 4.5 9.3 4 12 4s5 .5 6.8 1.6c1.7 2.9 2.5 6 2.3 9.8-1.4 1.1-2.9 1.9-4.4 2.4l-.9-1.5c-1 .4-2.3.6-3.8.6s-2.8-.2-3.8-.6l-.9 1.5c-1.5-.5-3-1.3-4.4-2.4-.2-3.8.6-6.9 2.3-9.8z"/><circle cx="8.8" cy="12" r="1.7" fill="#5865f2"/><circle cx="15.2" cy="12" r="1.7" fill="#5865f2"/></svg></button>
+          <button class="red google" data-red="Google" aria-label="Sign in with Google"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path d="M17.7 6.3A8 8 0 1 0 20 12h-8"/></svg></button>
+          <button class="red facebook" data-red="Facebook" aria-label="Sign in with Facebook"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.6 1.7-1.6h1.6V3.5c-.3 0-1.2-.1-2.3-.1-2.4 0-3.9 1.4-3.9 4v2.4H7.8V13h2.8v8z"/></svg></button>
         </div>
       </section>
-      <section class="panel" aria-label="Skins y mejoras">
-        <div class="tabs" id="pestanas-skins"><button class="activa" data-vista="vista-skins">Skins</button><button data-vista="vista-mejoras">Mejoras</button></div>
+      <section class="panel" aria-label="Skins and perks">
+        <div class="tabs" id="pestanas-skins"><button class="activa" data-vista="vista-skins">Skins</button><button data-vista="vista-mejoras">Perks</button></div>
         <div class="rejilla" id="vista-skins"></div>
-        <p class="nota" id="vista-mejoras" hidden>Aquí irán las mejoras de tu cuenta.</p>
+        <p class="nota" id="vista-mejoras" hidden>Your account perks will appear here.</p>
       </section>
     </div>
   </main>
 </div>
 
 <div id="velo" hidden>
-  <section class="modal" id="m-ajustes" role="dialog" aria-modal="true" aria-label="Ajustes" hidden>
-    <button class="cerrar" aria-label="Cerrar">×</button>
-    <h2>Ajustes</h2>
+  <section class="modal" id="m-ajustes" role="dialog" aria-modal="true" aria-label="Settings" hidden>
+    <button class="cerrar" aria-label="Close">×</button>
+    <h2>Settings</h2>
     <div class="cuerpo">
-      <div class="grupo"><h3>Menú</h3>
-        <label class="fa"><input type="checkbox" class="int" data-clave="animado" checked>Fondo animado</label>
-        <label class="fa"><input type="checkbox" class="int" data-clave="cuadricula" checked>Mostrar cuadrícula</label>
+      <div class="grupo"><h3>Interface</h3>
+        <label class="fa"><input type="checkbox" class="int" data-clave="cuadricula">Show grid</label>
       </div>
-      <div class="grupo"><h3>Gráficos</h3>
-        <label class="fa"><input type="checkbox" class="int" data-clave="gpu" checked>Renderizado por GPU</label>
-        <div class="fa v"><div class="cab"><span>Resolución</span><output></output></div><input type="range" data-clave="resolucion" data-u="%" min="25" max="100" value="100"></div>
-        <label class="fa"><input type="checkbox" class="int" data-clave="suavizado" checked>Suavizado de bordes</label>
-        <div class="fa v"><div class="cab"><span>Retraso de dibujo</span><output></output></div><input type="range" data-clave="retraso" data-u="ms" min="0" max="300" value="120"></div>
-        <label class="fa"><input type="checkbox" class="int" data-clave="latencia">Baja latencia</label>
-        <label class="fa"><input type="checkbox" class="int" data-clave="comer" checked>Animación al comer</label>
+      <div class="grupo"><h3>Graphics</h3>
+        <label class="fa"><input type="checkbox" class="int" data-clave="gpu" checked>GPU rendering</label>
+        <div class="fa v"><div class="cab"><span>Resolution</span><output></output></div><input type="range" data-clave="resolucion" data-u="%" min="25" max="100" value="100"></div>
+        <label class="fa"><input type="checkbox" class="int" data-clave="suavizado" checked>Anti-aliasing</label>
+        <div class="fa v"><div class="cab"><span>Draw delay</span><output></output></div><input type="range" data-clave="retraso" data-u="ms" min="0" max="300" value="120"></div>
+        <label class="fa"><input type="checkbox" class="int" data-clave="latencia">Low latency</label>
+        <label class="fa"><input type="checkbox" class="int" data-clave="comer" checked>Show eat animation</label>
       </div>
-      <div class="grupo"><h3>Juego</h3>
-        <label class="fa"><input type="checkbox" class="int" data-clave="reaparecer">Reaparecer automático</label>
-        <label class="fa"><input type="checkbox" class="int" data-clave="descongelar" checked>Descongelar al mover el mouse</label>
-        <div class="fa v"><div class="cab"><span>Duración de replay</span><output></output></div><input type="range" data-clave="duracion" data-u="s" min="2" max="20" value="8"></div>
+      <div class="grupo"><h3>Game</h3>
+        <label class="fa"><input type="checkbox" class="int" data-clave="reaparecer">Auto respawn</label>
+        <label class="fa"><input type="checkbox" class="int" data-clave="descongelar" checked>Unfreeze on mouse move</label>
+        <div class="fa v"><div class="cab"><span>Replay length</span><output></output></div><input type="range" data-clave="duracion" data-u="s" min="2" max="20" value="8"></div>
       </div>
     </div>
   </section>
 
-  <section class="modal" id="m-temas" role="dialog" aria-modal="true" aria-label="Temas" hidden>
-    <button class="cerrar" aria-label="Cerrar">×</button>
-    <h2>Temas</h2>
+  <section class="modal" id="m-temas" role="dialog" aria-modal="true" aria-label="Themes" hidden>
+    <button class="cerrar" aria-label="Close">×</button>
+    <h2>Themes</h2>
     <div class="temas" id="lista-temas"></div>
   </section>
 
-  <section class="modal" id="m-controles" role="dialog" aria-modal="true" aria-label="Controles" hidden>
-    <button class="cerrar" aria-label="Cerrar">×</button>
-    <h2>Controles</h2>
+  <section class="modal" id="m-controles" role="dialog" aria-modal="true" aria-label="Controls" hidden>
+    <button class="cerrar" aria-label="Close">×</button>
+    <h2>Controls</h2>
     <div class="cuerpo" id="lista-teclas"></div>
   </section>
 
   <section class="modal ancha" id="m-replays" role="dialog" aria-modal="true" aria-label="Replays" hidden>
-    <button class="cerrar" aria-label="Cerrar">×</button>
+    <button class="cerrar" aria-label="Close">×</button>
     <div class="cab-replay">
-      <div><h2>Replays</h2><p>Sin replays</p></div>
+      <div><h2>Replays</h2><p>No replays</p></div>
       <div class="acc">
-        <button class="boton pronto">Importar</button><button class="boton pronto">Nueva carpeta</button>
-        <button class="boton" disabled>Descargar todo</button><button class="boton" disabled>Eliminar todo</button>
+        <button class="boton pronto">Import</button><button class="boton pronto">New folder</button>
+        <button class="boton" disabled>Download all</button><button class="boton" disabled>Delete all</button>
       </div>
     </div>
     <div class="vacio">
-      <h3>Aún no hay replays</h3>
-      <p>Presiona <kbd id="tecla-replay">R</kbd> en el juego para guardar los últimos 8 segundos.</p>
-      <small>Los replays se guardan solo en este navegador: descarga los que quieras conservar.</small>
+      <h3>No replays yet</h3>
+      <p>Press <kbd id="tecla-replay">R</kbd> in game to save the last 8 seconds.</p>
+      <small>Replays are stored in this browser only: download the ones you want to keep.</small>
     </div>
   </section>
 
   <section class="modal" id="m-top" role="dialog" aria-modal="true" aria-label="Top" hidden>
-    <button class="cerrar" aria-label="Cerrar">×</button>
-    <div class="tabs" id="temporadas"><button>Todas</button><button class="activa">Temporada 1</button></div>
-    <div class="tabs" id="modos"><button class="activa">Total</button><button>Libre</button><button>Duelo</button><button>Equipos</button></div>
-    <p class="temp">1 – 30 nov 2026 · Termina en 2 días</p>
+    <button class="cerrar" aria-label="Close">×</button>
+    <h2>Top</h2>
+    <div class="tabs" id="temporadas"><button>All seasons</button><button class="activa">Season 1</button></div>
+    <div class="tabs" id="modos"><button class="activa">Total</button><button>FFA</button><button>Duel</button><button>Teams</button></div>
+    <p class="temp">Nov 1 – Nov 30, 2026 · Ends in 2 days</p>
     <div class="cuerpo" id="lista-top"></div>
-    <p class="temp">Clasificación de ejemplo hasta que el juego esté en línea.</p>
+    <p class="temp">Sample leaderboard until the game is online.</p>
   </section>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -239,7 +247,7 @@ const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
 let reloj;
 function avisar(t) { const e = $("toast"); e.textContent = t; e.classList.add("ver"); clearTimeout(reloj); reloj = setTimeout(() => e.classList.remove("ver"), 2800); }
 
-// Pestañas
+// Tabs
 function pestanas(id) {
   const bs = $(id).querySelectorAll("button");
   bs.forEach((b) => b.addEventListener("click", () => bs.forEach((x) => {
@@ -249,8 +257,8 @@ function pestanas(id) {
 }
 ["regiones", "pestanas-skins", "temporadas", "modos"].forEach(pestanas);
 
-// Salas
-const salas = [["Libre", "0 / 60"], ["Duelo", "0 / 2"], ["Equipos", "0 / 60"], ["Mega", "0 / 120"], ["Instantáneo", "0 / 60"]];
+// Rooms
+const salas = [["Free-for-all", "0 / 60"], ["Duel", "0 / 2"], ["Teams", "0 / 60"], ["Mega", "0 / 120"], ["Instant", "0 / 60"]];
 let sala = Number(leer("artemys_sala", "0"));
 function pintarSalas() {
   const ul = $("lista-salas"); ul.innerHTML = "";
@@ -266,19 +274,19 @@ function pintarSalas() {
 }
 pintarSalas();
 
-// Skins de colores
+// Skins
 const skins = [
   ["Aurora", "linear-gradient(135deg,#4ade80,#22d3ee,#6366f1)"],
-  ["Atardecer", "linear-gradient(135deg,#f97316,#ec4899)"],
-  ["Océano", "radial-gradient(circle at 35% 30%,#67e8f9,#0ea5e9 55%,#1e3a8a)"],
-  ["Lima", "radial-gradient(circle at 35% 30%,#d9f99d,#84cc16 60%,#3f6212)"],
-  ["Fuego", "radial-gradient(circle at 35% 30%,#fde047,#f97316 55%,#b91c1c)"],
-  ["Violeta", "radial-gradient(circle at 35% 30%,#e9d5ff,#a855f7 55%,#4c1d95)"],
-  ["Cereza", "radial-gradient(circle at 35% 30%,#fda4af,#e11d48 60%,#881337)"],
-  ["Menta", "radial-gradient(circle at 35% 30%,#a7f3d0,#10b981 60%,#065f46)"],
-  ["Dúo", "linear-gradient(90deg,#1e3a8a 50%,#fbbf24 50%)"],
-  ["Arcoíris", "conic-gradient(#ef4444,#f59e0b,#eab308,#22c55e,#06b6d4,#6366f1,#d946ef,#ef4444)"],
-  ["Luna", "radial-gradient(circle at 35% 30%,#fff,#d4d4d8 55%,#71717a)"],
+  ["Sunset", "linear-gradient(135deg,#f97316,#ec4899)"],
+  ["Ocean", "radial-gradient(circle at 35% 30%,#67e8f9,#0ea5e9 55%,#1e3a8a)"],
+  ["Lime", "radial-gradient(circle at 35% 30%,#d9f99d,#84cc16 60%,#3f6212)"],
+  ["Ember", "radial-gradient(circle at 35% 30%,#fde047,#f97316 55%,#b91c1c)"],
+  ["Violet", "radial-gradient(circle at 35% 30%,#e9d5ff,#a855f7 55%,#4c1d95)"],
+  ["Cherry", "radial-gradient(circle at 35% 30%,#fda4af,#e11d48 60%,#881337)"],
+  ["Mint", "radial-gradient(circle at 35% 30%,#a7f3d0,#10b981 60%,#065f46)"],
+  ["Duo", "linear-gradient(90deg,#1e3a8a 50%,#fbbf24 50%)"],
+  ["Spectrum", "conic-gradient(#ef4444,#f59e0b,#eab308,#22c55e,#06b6d4,#6366f1,#d946ef,#ef4444)"],
+  ["Moon", "radial-gradient(circle at 35% 30%,#fff,#d4d4d8 55%,#71717a)"],
   ["Eclipse", "radial-gradient(circle,#000 0 60%,#fbbf24 64%,#f97316 80%)"]
 ];
 let skin = Number(leer("artemys_skin", "0"));
@@ -296,21 +304,21 @@ skins.forEach((s, i) => {
 });
 aplicarSkin();
 
-// Formulario y login
+// Form and sign-in
 $("apodo").value = leer("artemys_apodo", "");
 $("etiqueta").value = leer("artemys_etiqueta", "");
 $("formulario").addEventListener("submit", (e) => {
   e.preventDefault();
   const n = $("apodo").value.trim(), a = $("aviso");
-  if (!n) { a.className = "aviso error"; a.textContent = "Escribe un apodo para jugar."; $("apodo").focus(); return; }
+  if (!n) { a.className = "aviso error"; a.textContent = "Enter a nickname to play."; $("apodo").focus(); return; }
   guardar("artemys_apodo", n); guardar("artemys_etiqueta", $("etiqueta").value.trim());
-  a.className = "aviso"; a.textContent = "¡Listo, " + n + "! El juego se conectará en el próximo paso.";
+  a.className = "aviso"; a.textContent = "Ready, " + n + ". The game will connect in the next step.";
 });
-$("observar").onclick = () => avisar("El modo observador llegará junto con el juego.");
-document.querySelectorAll(".red").forEach((b) => b.onclick = () => avisar("Entrar con " + b.dataset.red + " se activará cuando el juego tenga servidor."));
-document.querySelectorAll(".pronto").forEach((b) => b.onclick = () => avisar("Disponible cuando el juego esté listo."));
+$("observar").onclick = () => avisar("Spectator mode will arrive with the game.");
+document.querySelectorAll(".red").forEach((b) => b.onclick = () => avisar("Sign in with " + b.dataset.red + " will be enabled once the game has a server."));
+document.querySelectorAll(".pronto").forEach((b) => b.onclick = () => avisar("Available once the game is ready."));
 
-// Ventanas
+// Windows
 function cerrar() { $("velo").hidden = true; document.querySelectorAll(".modal").forEach((m) => m.hidden = true); }
 document.querySelectorAll("[data-modal]").forEach((b) => b.onclick = () => {
   document.querySelectorAll(".modal").forEach((m) => m.hidden = true);
@@ -321,23 +329,22 @@ document.querySelectorAll(".cerrar").forEach((b) => b.onclick = cerrar);
 $("velo").addEventListener("click", (e) => { if (e.target === $("velo")) cerrar(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
 
-// Ajustes
+// Settings
 let ajustes = {};
-try { ajustes = JSON.parse(leer("artemys_ajustes", "{}")); } catch (_) {}
-let animado = true;
-function efectos() { animado = ajustes.animado !== false; document.body.classList.toggle("sin-cuadricula", ajustes.cuadricula === false); }
+try { ajustes = JSON.parse(leer("artemys_ajustes2", "{}")); } catch (_) {}
+const efectos = () => document.body.classList.toggle("con-rejilla", !!ajustes.cuadricula);
 document.querySelectorAll("[data-clave]").forEach((el) => {
   const k = el.dataset.clave, ch = el.type === "checkbox";
   if (k in ajustes) { if (ch) el.checked = ajustes[k]; else el.value = ajustes[k]; }
   const salida = el.parentElement.querySelector("output");
   const mostrar = () => { if (salida) salida.textContent = el.value + el.dataset.u; };
   mostrar();
-  el.addEventListener("input", () => { ajustes[k] = ch ? el.checked : Number(el.value); guardar("artemys_ajustes", JSON.stringify(ajustes)); mostrar(); efectos(); });
+  el.addEventListener("input", () => { ajustes[k] = ch ? el.checked : Number(el.value); guardar("artemys_ajustes2", JSON.stringify(ajustes)); mostrar(); efectos(); });
 });
 efectos();
 
-// Temas
-const temas = [["oscuro", "Oscuro", "#0a0a0a", "#f4f4f4"], ["grafito", "Grafito", "#1d1d20", "#f1f1f1"], ["claro", "Claro", "#ebebeb", "#121212"]];
+// Themes
+const temas = [["oscuro", "Dark", "#0a0a0a", "#f2f2f2"], ["grafito", "Graphite", "#1c1c1f", "#f2f2f2"], ["claro", "Light", "#ececec", "#121212"]];
 function aplicarTema(t) {
   document.documentElement.dataset.tema = t; guardar("artemys_tema", t);
   document.querySelectorAll(".tema").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === t));
@@ -351,13 +358,13 @@ temas.forEach((t) => {
 });
 aplicarTema(leer("artemys_tema", "oscuro"));
 
-// Controles
+// Controls
 const grupos = [
-  ["Juego", [["alimentar", "Alimentar", "Ninguna"], ["continuo", "Alimentar continuo", "W"], ["reaparecer", "Reaparecer", "N"], ["auto", "Reaparecer automático", "Ninguna"], ["detener", "Detener movimiento", "Ninguna"], ["bloqueo", "Bloquear observador", "Q"], ["replay", "Guardar replay", "R"]]],
-  ["División", [["dividir", "Dividir", "Espacio"], ["doble", "Doble división", "Ninguna"], ["cuadruple", "Cuádruple división", "Ninguna"]]]
+  ["Game", [["alimentar", "Feed", "None"], ["continuo", "Feed macro", "W"], ["reaparecer", "Respawn", "N"], ["auto", "Toggle auto respawn", "None"], ["detener", "Stop movement", "None"], ["bloqueo", "Spectate lock", "Q"], ["replay", "Save replay", "R"]]],
+  ["Split", [["dividir", "Split", "Space"], ["doble", "Double split", "None"], ["cuadruple", "Quad split", "None"]]]
 ];
 let teclas = {};
-try { teclas = JSON.parse(leer("artemys_teclas", "{}")); } catch (_) {}
+try { teclas = JSON.parse(leer("artemys_teclas2", "{}")); } catch (_) {}
 grupos.forEach((g) => {
   const caja = document.createElement("div"), t = document.createElement("h3");
   caja.className = "grupo"; t.textContent = g[0]; caja.appendChild(t);
@@ -365,12 +372,12 @@ grupos.forEach((g) => {
     const fila = document.createElement("div"), n = document.createElement("span"), b = document.createElement("button");
     fila.className = "tecla"; n.textContent = f[1]; b.type = "button"; b.textContent = teclas[f[0]] || f[2];
     b.onclick = () => {
-      b.textContent = "Presiona una tecla…";
+      b.textContent = "Press a key…";
       const esperar = (ev) => {
         ev.preventDefault(); ev.stopPropagation();
         const k = ev.key;
-        const v = k === "Escape" || k === "Backspace" || k === "Delete" ? "Ninguna" : k === " " ? "Espacio" : k.length === 1 ? k.toUpperCase() : k;
-        teclas[f[0]] = v; b.textContent = v; guardar("artemys_teclas", JSON.stringify(teclas));
+        const v = k === "Escape" || k === "Backspace" || k === "Delete" ? "None" : k === " " ? "Space" : k.length === 1 ? k.toUpperCase() : k;
+        teclas[f[0]] = v; b.textContent = v; guardar("artemys_teclas2", JSON.stringify(teclas));
         if (f[0] === "replay") $("tecla-replay").textContent = v;
         document.removeEventListener("keydown", esperar, true);
       };
@@ -388,44 +395,6 @@ for (let i = 1; i <= 8; i++) {
   f.innerHTML = "<b>" + i + ".</b><span>—</span><span style='flex:none'>0 XP</span>";
   $("lista-top").appendChild(f);
 }
-
-// Fondo de células de colores
-const lienzo = $("fondo"), ctx = lienzo.getContext("2d");
-const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const tonos = ["99,102,241", "236,72,153", "16,185,129", "245,158,11", "6,182,212", "239,68,68"];
-const celulas = [];
-let ancho = 0, alto = 0;
-const azar = (a, b) => a + Math.random() * (b - a);
-function ajustar() {
-  const d = window.devicePixelRatio || 1;
-  ancho = innerWidth; alto = innerHeight;
-  lienzo.width = ancho * d; lienzo.height = alto * d;
-  ctx.setTransform(d, 0, 0, d, 0, 0);
-  if (!celulas.length) for (let i = 0; i < 16; i++) celulas.push({ x: azar(0, ancho), y: azar(0, alto), r: azar(20, 90), vx: azar(-.3, .3), vy: azar(-.3, .3), c: tonos[i % tonos.length] });
-  pintar();
-}
-function pintar() {
-  ctx.clearRect(0, 0, ancho, alto);
-  celulas.forEach((c) => {
-    ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(" + c.c + ",.14)"; ctx.fill();
-    ctx.lineWidth = 2; ctx.strokeStyle = "rgba(" + c.c + ",.3)"; ctx.stroke();
-  });
-}
-function bucle() {
-  if (animado) {
-    celulas.forEach((c) => {
-      c.x += c.vx; c.y += c.vy;
-      if (c.x < -c.r) c.x = ancho + c.r; else if (c.x > ancho + c.r) c.x = -c.r;
-      if (c.y < -c.r) c.y = alto + c.r; else if (c.y > alto + c.r) c.y = -c.r;
-    });
-    pintar();
-  }
-  requestAnimationFrame(bucle);
-}
-addEventListener("resize", ajustar);
-ajustar();
-if (!quieto) requestAnimationFrame(bucle);
 </script>
 </body>
 </html>
