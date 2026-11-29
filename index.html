@@ -48,10 +48,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--texto);outline-
 .sala.sel i{color:var(--fondo);opacity:.6}
 .nota{margin:0;padding:12px 18px;font-size:.8rem;color:var(--gris)}
 .centro{padding:0 4px}
-.hero{display:block;position:relative;width:min(250px,30vh);margin:0 auto 28px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.hero-caja{position:relative;width:min(250px,30vh);margin:0 auto 28px}
+.hero{display:block;position:relative;width:100%;margin:0;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
 .hero span{display:block}
-.halo{position:absolute;inset:-38%;border-radius:50%;background:radial-gradient(circle,var(--halo,#fff),transparent 62%);opacity:.34;filter:blur(18px)}
+.halo{position:absolute;inset:-38%;pointer-events:none;border-radius:50%;background:radial-gradient(circle,var(--halo,#fff),transparent 62%);opacity:.34;filter:blur(18px)}
 .celula{position:relative;width:100%;aspect-ratio:1;border-radius:50%;border:3px solid rgba(255,255,255,.22)}
+.centro form{position:relative}
 .hero:hover .celula{border-color:rgba(255,255,255,.5)}
 .hero .editar{position:absolute;right:5%;bottom:5%;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--texto);color:var(--fondo)}
 .fila{display:grid;gap:8px}
@@ -164,7 +166,7 @@ html,body{overflow-y:auto}
     </section>
 
     <section class="centro" aria-label="Player">
-      <button class="hero" id="hero" type="button" data-modal="m-skins" aria-label="Choose skin" title="Choose skin"><span class="halo"></span><span class="celula" id="previa"></span><span class="editar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span></button>
+      <div class="hero-caja" id="hero-caja"><span class="halo"></span><button class="hero" id="hero" type="button" data-modal="m-skins" aria-label="Choose skin" title="Choose skin"><span class="celula" id="previa"></span><span class="editar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span></button></div>
       <form id="formulario" autocomplete="off">
         <div class="fila datos">
           <input id="apodo" type="text" maxlength="16" placeholder="Nickname" aria-label="Nickname">
@@ -329,8 +331,9 @@ function aplicarSkin() {
   const t = todas();
   if (!t[skin]) skin = 0;
   $("previa").style.background = t[skin][1];
-  $("hero").style.setProperty("--halo", t[skin][2]);
+  $("hero-caja").style.setProperty("--halo", t[skin][2]);
 }
+function marcarSkin() { document.querySelectorAll("#vista-skins .skin").forEach((x, k) => x.setAttribute("aria-pressed", k === skin)); }
 function pintarSkins() {
   const g = $("vista-skins"); g.innerHTML = "";
   todas().forEach((s, i) => {
@@ -339,7 +342,7 @@ function pintarSkins() {
     b.title = s[0]; b.setAttribute("aria-label", "Skin " + s[0]);
     b.setAttribute("aria-pressed", i === skin);
     b.innerHTML = '<i class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>';
-    b.onclick = () => { skin = i; guardar("artemys_skin", i); aplicarSkin(); pintarSkins(); cerrar(); };
+    b.onclick = () => { skin = i; guardar("artemys_skin", i); aplicarSkin(); marcarSkin(); };
     g.appendChild(b);
   });
 }
@@ -348,7 +351,7 @@ function agregarPropia(dato) {
   if (propias.length > 6) propias.shift();
   guardar("artemys_skins_propias", JSON.stringify(propias));
   skin = skins.length + propias.length - 1; guardar("artemys_skin", skin);
-  aplicarSkin(); pintarSkins(); cerrar();
+  aplicarSkin(); pintarSkins();
 }
 $("subir").onclick = () => $("skin-archivo").click();
 $("skin-archivo").onchange = (e) => {
