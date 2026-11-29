@@ -6,11 +6,11 @@
 <title>Artemys.io</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--sombra:rgba(0,0,0,.3);--fondo:#0a0a0a;--panel:rgba(255,255,255,.04);--modal:#131313;--campo:rgba(255,255,255,.04);--linea:rgba(255,255,255,.1);--texto:#f2f2f2;--texto2:#c4c4c4;--gris:#8a8a8a;--hover:rgba(255,255,255,.07);--rej:rgba(255,255,255,.04);--orbe:.26;--anillo:rgba(255,255,255,.07)}
+:root{--logo1:#fff;--logo2:#7a7a7a;--sombra:rgba(0,0,0,.3);--fondo:#0a0a0a;--panel:rgba(255,255,255,.04);--modal:#131313;--campo:rgba(255,255,255,.04);--linea:rgba(255,255,255,.1);--texto:#f2f2f2;--texto2:#c4c4c4;--gris:#8a8a8a;--hover:rgba(255,255,255,.07);--rej:rgba(255,255,255,.04);--orbe:.26;--anillo:rgba(255,255,255,.07)}
 :root[data-tema="grafito"]{--fondo:#1c1c1f;--panel:rgba(255,255,255,.05);--modal:#26262a;--linea:rgba(255,255,255,.12);--gris:#9a9a9f;--orbe:.22;--anillo:rgba(255,255,255,.09)}
-:root[data-tema="claro"]{--sombra:rgba(0,0,0,.12);--fondo:#ececec;--panel:rgba(255,255,255,.72);--modal:#fafafa;--campo:rgba(0,0,0,.04);--linea:rgba(0,0,0,.12);--texto:#121212;--texto2:#3a3a3a;--gris:#6a6a6a;--hover:rgba(0,0,0,.06);--rej:rgba(0,0,0,.06);--orbe:.18;--anillo:rgba(0,0,0,.08)}
+:root[data-tema="claro"]{--logo1:#161616;--logo2:#8c8c8c;--sombra:rgba(0,0,0,.12);--fondo:#ececec;--panel:rgba(255,255,255,.72);--modal:#fafafa;--campo:rgba(0,0,0,.04);--linea:rgba(0,0,0,.12);--texto:#121212;--texto2:#3a3a3a;--gris:#6a6a6a;--hover:rgba(0,0,0,.06);--rej:rgba(0,0,0,.06);--orbe:.18;--anillo:rgba(0,0,0,.08)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden}
@@ -24,8 +24,16 @@ button,input{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
 .app{position:relative;z-index:1;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:20px 32px 16px}
 .barra{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.logo{grid-column:2;margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:2.9rem;letter-spacing:.02em;line-height:1}
-.logo span{font-style:italic;font-weight:500;color:var(--gris)}
+@font-face{font-family:"Krona Logo";src:url(data:font/woff2;base64,d09GMgABAAAAAATEAAsAAAAAB8gAAAR2AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAahEQCoc0hlIBNgIkAygLFgAEIAWDHgcgG4sGUZQtThjgIyE30XoTinBEiWGIRYES7+OBd478SdoeobpR3xSRA0TLGlkYRM92kkHtTSh2k7cM4KnpwLSjMqedZBzE/3/v9J/on6iH4ZiWpZEncv+v/Rpj2KfF+TtR+A0bi+YAbQNlYcIRYbupR2gViZJmLJ+uIZUzwmkl5dVyImHI+Xb6bFtEDFWZSpUCwZm4eo0KZAZ+Bxr+9v8F05HcT11crwasUoOIhF5JAFRYV+jUaft8jK28+AkQKipntIpgQf6ea3M1tS0jFwigikIpSihpPLtTyFkCzaAXrYTxhG9WqEAuCiIXQvc7DSuxMiUOJSUICsCUDkkXF0+Icx6dnQGJtZTkQ2dgTpxzYWG2eWpFlP34/Dym+RwkRlVjtDl7ZG9crCCSNuNDnYPCd0FUxDlnSS1TZ9EikNg3tfa4bGkgcUf1Y7jo/nCUcuTgnb0hIHFw99QUSQB2AoAfFk+6JPYDJI1IaiMbgwRm1MLKa5IpDhgDIpDYSCwkAOKBNgwUzJhdFK7ggLih7bx4Cko26TSVvoJATF6lgYvESrw+CCGCPjhzi6SLk5TUEajpw9N/qPPj80SjSKfriQ4il+4ulOvsgOu7TDI8FlsOU4sEhQ42d/ctjA3k8qg6HE6kz0Xqb/A4bLW5PVD/+PWjsqmLfAq7gWkWp4eCqsl/4IVXhAaLSoV7BoMRDw0TRlPGlNuK0JnIm1AislPEy0ogWsPapKLG/1YuU6OatIwhi0PV9lkg+qFghEkwrQaMw0SF8HzLj7EjdCPyJZTyrhfysBKJ0rQza+gK/avU7j5H24MplzoEqMzkeNVp6Tsh1k46dVpePnVauk5WqJNenXaxEa6FgSC9BPe7+TaUQ1cXymG+zf0uYXYSj9eQjPd1rJV0df0CD7JPA+wTDk8AiEtr4W4nzSsvHwZzVDcpVrihzzwMUI/MM90zBcABHLMuAlLWwq7+KseibnlvrEysFYXiVOMwSeRqRW/022usX1apclM6iVc6e2aKG/PZkVqy64mvMqnvMlvcRMSd0p7TWAzBAANqJXc+fKFMUSjZ3dv+AdjbkdefJZpUIeNUv7hS70GhKvfn8+btwdh5c0mVnzBVl8PP8RZCw642JrVwGWC+F4bUTy2YJCS+vlXJD2vQioUEZnrwV4zgAOud+uHBfsqhY8q/xqZG8HaL3yw/1Rid0f1/W7Ia/qJJjHT9JXitLflc/1sP1yaQX9UcG6geOFEFO+IdF6rbdhbJo/SffvM1j6tmL5K1BQHNDsO3FU4unCDfYJPUVDThIcMQdHtoiNo9MSSTfCILP0OpLxC9RqUOHGYLEChKMC8ePIWCDLMZWm2CccYbb5TaagGC+fDiD7JGlEBuoBxsFN5H5fx2+YZCX8Rvs8YPWg1Wy1CeIKsggnbTL5wbV5B5AiKlkGWc+NXghlos2BbjJJNjhhSynD+3XEIPYXw52QtWwpFFjQkXnlI3oUL51pNLq/OQ0jfF63wKIbzslpDxxhhHToxxVW3FNxLYiKM8ZgIAAAA=) format("woff2");font-display:block}
+.logo{grid-column:2;margin:0;font-family:"Krona Logo","Krona One",system-ui,sans-serif;font-weight:400;font-size:clamp(1.7rem,3.6vw,3.1rem);letter-spacing:.03em;line-height:1;white-space:nowrap}
+.logo .l{display:inline-block;color:var(--logo1)}
+.logo .l:not(.a){padding-bottom:.25em;margin-bottom:-.25em}
+.logo .a{width:.9em;height:.763em;margin-right:.04em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100L38 0H62L100 100H79L50 26L21 100Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100L38 0H62L100 100H79L50 26L21 100Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.logo .pt{margin-left:.42em}
+@supports (color:color-mix(in srgb,red,blue)){
+.logo .l{--c:color-mix(in srgb,var(--logo1),var(--logo2) calc(var(--t)*100%));color:transparent;background-image:linear-gradient(180deg,var(--c) 12%,color-mix(in srgb,var(--c) 55%,#000) 100%);-webkit-background-clip:text;background-clip:text}
+.logo .a{-webkit-background-clip:border-box;background-clip:border-box}
+}
 .iconos{grid-column:3;justify-self:end;display:flex;gap:8px}
 .ib{width:44px;height:44px;display:grid;place-items:center;background:none;border:1px solid var(--linea);border-radius:12px;color:var(--texto2);cursor:pointer;transition:background-color .15s,color .15s}
 .ib:hover{background:var(--hover);color:var(--texto)}
@@ -132,7 +140,8 @@ html,body{overflow-y:auto}
 .app{height:auto;min-height:100vh}
 .paneles{grid-template-columns:minmax(0,420px);gap:20px}
 .centro{order:-1}
-.logo{font-size:2.3rem}
+.barra{grid-template-columns:1fr;justify-items:center;gap:14px}
+.logo,.iconos{grid-column:1;justify-self:center}
 }
 @media (prefers-reduced-motion:reduce){#toast,.ib,.red,.tabs button,.sala,.boton{transition:none}}
 </style>
@@ -148,7 +157,7 @@ html,body{overflow-y:auto}
 
 <div class="app">
   <header class="barra">
-    <h1 class="logo">Artemys<span>.io</span></h1>
+    <h1 class="logo" aria-label="Artemys.io"><span class="l a" style="--t:0.0" aria-hidden="true"></span><span class="l" style="--t:0.111" aria-hidden="true">r</span><span class="l" style="--t:0.222" aria-hidden="true">t</span><span class="l" style="--t:0.333" aria-hidden="true">e</span><span class="l" style="--t:0.444" aria-hidden="true">m</span><span class="l" style="--t:0.556" aria-hidden="true">y</span><span class="l" style="--t:0.667" aria-hidden="true">s</span><span class="l pt" style="--t:0.778" aria-hidden="true">.</span><span class="l" style="--t:0.889" aria-hidden="true">i</span><span class="l" style="--t:1.0" aria-hidden="true">o</span></h1>
     <nav class="iconos" aria-label="Menu">
       <button class="ib" data-modal="m-ajustes" aria-label="Settings" title="Settings"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
       <button class="ib" data-modal="m-temas" aria-label="Themes" title="Themes"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></button>
