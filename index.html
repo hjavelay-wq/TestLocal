@@ -15,7 +15,7 @@
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden}
 body{background-color:var(--fondo);background-image:radial-gradient(ellipse 70% 50% at 50% -10%,rgba(255,255,255,.07),transparent 70%);color:var(--texto);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;-webkit-user-select:none;user-select:none}
-input{-webkit-user-select:text;user-select:text}
+input,#apodo{-webkit-user-select:text;user-select:text}
 svg{-webkit-user-drag:none}
 body.con-rejilla{background-image:linear-gradient(var(--rej) 1px,transparent 1px),linear-gradient(90deg,var(--rej) 1px,transparent 1px);background-size:40px 40px}
 .orbes{position:fixed;inset:0;overflow:hidden;pointer-events:none}
@@ -61,8 +61,7 @@ input[type=text]{width:100%;padding:14px;background:var(--campo);border:1px soli
 .centro input[type=text]{background:var(--panel)}
 input::placeholder{color:var(--gris)}
 #etiqueta{caret-color:var(--texto)}
-#etiqueta:not(:hover):not(:focus){color:transparent;text-shadow:0 0 9px var(--texto)}
-#etiqueta::placeholder{text-shadow:none}
+#etiqueta:not(:focus){filter:blur(5px)}
 .boton{padding:12px 18px;border-radius:10px;border:1px solid var(--linea);background:var(--hover);color:var(--texto2);font-weight:500;cursor:pointer;transition:background-color .15s}
 .boton:hover{background:var(--linea)}
 .boton.principal{background:var(--texto);color:var(--fondo);border-color:var(--texto);font-weight:700;font-size:1rem;padding:14px 18px}
@@ -168,8 +167,8 @@ html,body{overflow-y:auto}
       <button class="hero" id="hero" type="button" data-modal="m-skins" aria-label="Choose skin" title="Choose skin"><span class="halo"></span><span class="celula" id="previa"></span><span class="editar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span></button>
       <form id="formulario" autocomplete="off">
         <div class="fila datos">
-          <input id="apodo" type="text" maxlength="15" placeholder="Nickname" aria-label="Nickname">
-          <input id="etiqueta" type="text" maxlength="4" placeholder="Tag" aria-label="Clan tag" title="Hover or click to reveal">
+          <input id="apodo" type="text" maxlength="16" placeholder="Nickname" aria-label="Nickname">
+          <input id="etiqueta" type="text" maxlength="4" placeholder="Tag" aria-label="Clan tag" title="Click to reveal">
         </div>
         <div class="fila acciones">
           <button class="boton principal" type="submit">Play</button>
