@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--aurora:.5;--haz:1;--est-op:1;--estrella:255,255,255;--logo1:#fff;--logo2:#767676;--glow:38%;--sombra:rgba(0,0,0,.3);--fondo:#0a0a0a;--panel:rgba(255,255,255,.04);--modal:#131313;--campo:rgba(255,255,255,.04);--linea:rgba(255,255,255,.1);--texto:#f2f2f2;--texto2:#c4c4c4;--gris:#8a8a8a;--hover:rgba(255,255,255,.07);--rej:rgba(255,255,255,.04);--orbe:.26;--anillo:rgba(255,255,255,.07)}
+:root{--vineta:rgba(0,0,0,.65);--est-op:1;--estrella:255,255,255;--logo1:#fff;--logo2:#767676;--glow:38%;--sombra:rgba(0,0,0,.3);--fondo:#050505;--panel:rgba(255,255,255,.04);--modal:#131313;--campo:rgba(255,255,255,.04);--linea:rgba(255,255,255,.1);--texto:#f2f2f2;--texto2:#c4c4c4;--gris:#8a8a8a;--hover:rgba(255,255,255,.07);--rej:rgba(255,255,255,.04);--orbe:.26;--anillo:rgba(255,255,255,.07)}
 :root[data-tema="grafito"]{--fondo:#1c1c1f;--panel:rgba(255,255,255,.05);--modal:#26262a;--linea:rgba(255,255,255,.12);--gris:#9a9a9f;--orbe:.22;--anillo:rgba(255,255,255,.09)}
-:root[data-tema="claro"]{--aurora:.3;--haz:0;--est-op:.5;--estrella:30,30,30;--logo1:#161616;--logo2:#9c9c9c;--glow:16%;--sombra:rgba(0,0,0,.12);--fondo:#ececec;--panel:rgba(255,255,255,.72);--modal:#fafafa;--campo:rgba(0,0,0,.04);--linea:rgba(0,0,0,.12);--texto:#121212;--texto2:#3a3a3a;--gris:#6a6a6a;--hover:rgba(0,0,0,.06);--rej:rgba(0,0,0,.06);--orbe:.18;--anillo:rgba(0,0,0,.08)}
+:root[data-tema="claro"]{--vineta:rgba(255,255,255,.4);--est-op:.8;--estrella:30,30,30;--logo1:#161616;--logo2:#9c9c9c;--glow:16%;--sombra:rgba(0,0,0,.12);--fondo:#ececec;--panel:rgba(255,255,255,.72);--modal:#fafafa;--campo:rgba(0,0,0,.04);--linea:rgba(0,0,0,.12);--texto:#121212;--texto2:#3a3a3a;--gris:#6a6a6a;--hover:rgba(0,0,0,.06);--rej:rgba(0,0,0,.06);--orbe:.18;--anillo:rgba(0,0,0,.08)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden}
@@ -18,11 +18,9 @@ body{background-color:var(--fondo);background-image:radial-gradient(ellipse 70% 
 input,#apodo{-webkit-user-select:text;user-select:text}
 svg{-webkit-user-drag:none}
 body.con-rejilla{background-image:linear-gradient(var(--rej) 1px,transparent 1px),linear-gradient(90deg,var(--rej) 1px,transparent 1px);background-size:40px 40px}
-:root[data-tema="claro"] .cielo{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-.cielo canvas{position:absolute;inset:0;width:100%;height:100%}
-.aurora{--aur2:rgba(6,182,212,.5);position:absolute;inset:-25%;opacity:var(--aurora);background:linear-gradient(120deg,transparent 24%,rgba(99,102,241,.5) 40%,transparent 58%),linear-gradient(64deg,transparent 38%,var(--aur2) 54%,transparent 70%)}
-@supports (color:color-mix(in srgb,red,blue)){.aurora{--aur2:color-mix(in srgb,var(--halo,#06b6d4) 70%,transparent)}}
-.haz{position:absolute;inset:0;opacity:var(--haz);background:conic-gradient(from 180deg at 50% -12%,transparent 154deg,rgba(255,255,255,.07) 172deg,rgba(255,255,255,.07) 188deg,transparent 206deg)}
+:root[data-tema="claro"] .arena{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.arena canvas{position:absolute;inset:0;width:100%;height:100%}
+.arena::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,var(--vineta) 100%)}
 button,input{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
 .app{position:relative;z-index:1;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:20px 32px 16px}
@@ -153,7 +151,7 @@ html,body{overflow-y:auto}
 </head>
 <body>
 
-<div class="cielo" aria-hidden="true"><div class="aurora"></div><div class="haz"></div><canvas id="estrellas"></canvas></div>
+<div class="arena" aria-hidden="true"><canvas id="arena"></canvas></div>
 
 <div class="app">
   <header class="barra">
@@ -223,7 +221,7 @@ html,body{overflow-y:auto}
     <h2>Settings</h2>
     <div class="cuerpo">
       <div class="grupo"><h3>Interface</h3>
-        <label class="fa"><input type="checkbox" class="int" data-clave="cuadricula">Show grid</label>
+        <label class="fa"><input type="checkbox" class="int" data-clave="cuadricula" checked>Show grid</label>
       </div>
       <div class="grupo"><h3>Graphics</h3>
         <label class="fa"><input type="checkbox" class="int" data-clave="gpu" checked>GPU rendering</label>
@@ -419,7 +417,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); 
 // Settings
 let ajustes = {};
 try { ajustes = JSON.parse(leer("artemys_ajustes2", "{}")); } catch (_) {}
-const efectos = () => document.body.classList.toggle("con-rejilla", !!ajustes.cuadricula);
+const efectos = () => document.body.classList.toggle("con-rejilla", ajustes.cuadricula !== false);
 document.querySelectorAll("[data-clave]").forEach((el) => {
   const k = el.dataset.clave, ch = el.type === "checkbox";
   if (k in ajustes) { if (ch) el.checked = ajustes[k]; else el.value = ajustes[k]; }
@@ -430,33 +428,39 @@ document.querySelectorAll("[data-clave]").forEach((el) => {
 });
 efectos();
 
-// Sky: stars + the Artemis bow constellation (drawn once, no animation)
-function dibujarCielo() {
-  const lienzo = $("estrellas"), cx = lienzo.getContext("2d");
+// Arena: ghost cells (tone on tone) + food pellets, drawn once, no animation
+function dibujarArena() {
+  const lienzo = $("arena"), cx = lienzo.getContext("2d");
   const d = Math.min(window.devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
   lienzo.width = w * d; lienzo.height = h * d; cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, w, h);
   const st = getComputedStyle(document.documentElement);
   const rgb = st.getPropertyValue("--estrella").trim() || "255,255,255", k = parseFloat(st.getPropertyValue("--est-op")) || 1;
-  const color = (a) => "rgba(" + rgb + "," + (a * k) + ")";
-  let seed = 7; const azar = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const n = Math.round(w * h / 5000);
-  for (let i = 0; i < n; i++) {
-    const g = azar(), r = g > .97 ? 1.5 : g > .85 ? 1 : .55;
-    cx.fillStyle = color(.25 + azar() * .55);
-    cx.beginPath(); cx.arc(azar() * w, azar() * h, r, 0, 6.2832); cx.fill();
+  let seed = 11; const azar = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0, n = Math.round(w * h / 55000); i < n; i++) {
+    const r = 14 + Math.pow(azar(), 2.2) * 120;
+    let x = 0, y = 0, libre = false;
+    for (let t = 0; t < 8 && !libre; t++) {
+      x = azar() * w; y = azar() * h;
+      const px = Math.max(w / 2 - 200, Math.min(x, w / 2 + 200)), py = Math.max(h * .24, Math.min(y, h * .74));
+      libre = Math.hypot(x - px, y - py) > r + 12;
+    }
+    if (!libre) continue;
+    cx.beginPath(); cx.arc(x, y, r, 0, 6.2832);
+    cx.fillStyle = "rgba(" + rgb + "," + (.05 * k) + ")"; cx.fill();
+    cx.lineWidth = Math.max(1.5, r * .035); cx.strokeStyle = "rgba(" + rgb + "," + (.1 * k) + ")"; cx.stroke();
   }
-  const P = [[.05, .74], [.07, .80], [.10, .855], [.14, .895], [.19, .915], [.155, .835], [.27, .79]].map((q) => [q[0] * w, q[1] * h]);
-  cx.strokeStyle = color(.22); cx.lineWidth = 1; cx.beginPath();
-  [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [5, 6]].forEach((l) => { cx.moveTo(P[l[0]][0], P[l[0]][1]); cx.lineTo(P[l[1]][0], P[l[1]][1]); });
-  cx.stroke();
-  P.forEach((q, i) => { cx.fillStyle = color(.85); cx.beginPath(); cx.arc(q[0], q[1], i === 6 ? 2.4 : 1.8, 0, 6.2832); cx.fill(); });
+  const tonos = ["99,102,241", "236,72,153", "16,185,129", "245,158,11", "6,182,212", "239,68,68", "168,85,247", "132,204,22"];
+  for (let i = 0, n = Math.round(w * h / 9000); i < n; i++) {
+    cx.fillStyle = "rgba(" + tonos[i % tonos.length] + "," + (.5 + azar() * .4) + ")";
+    cx.beginPath(); cx.arc(azar() * w, azar() * h, 1.6 + azar() * 1.2, 0, 6.2832); cx.fill();
+  }
 }
-addEventListener("resize", dibujarCielo);
+addEventListener("resize", dibujarArena);
 
 // Themes
-const temas = [["oscuro", "Dark", "#0a0a0a", "#f2f2f2"], ["grafito", "Graphite", "#1c1c1f", "#f2f2f2"], ["claro", "Light", "#ececec", "#121212"]];
+const temas = [["oscuro", "Dark", "#050505", "#f2f2f2"], ["grafito", "Graphite", "#1c1c1f", "#f2f2f2"], ["claro", "Light", "#ececec", "#121212"]];
 function aplicarTema(t) {
-  document.documentElement.dataset.tema = t; guardar("artemys_tema", t); dibujarCielo();
+  document.documentElement.dataset.tema = t; guardar("artemys_tema", t); dibujarArena();
   document.querySelectorAll(".tema").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === t));
 }
 temas.forEach((t) => {
