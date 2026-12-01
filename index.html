@@ -104,24 +104,10 @@ input::placeholder{color:var(--gris)}
 .pie{margin:0;padding-top:10px;text-align:center;font-size:.78rem;color:var(--gris)}
 #velo{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .modal{position:relative;width:min(440px,100%);max-height:86vh;background:var(--modal);border:1px solid var(--linea);border-radius:18px;padding:24px;display:flex;flex-direction:column}
-#m-top{width:min(580px,100%)}
-#modos button{padding:14px 6px;font-size:.85rem}
 .modal.ancha{width:min(720px,100%)}
 .modal h2{margin:0 0 16px;font-family:"Krona Logo","Krona One",system-ui,sans-serif;font-size:1.2rem;font-weight:400;letter-spacing:.02em;line-height:1.2}
 .cerrar{position:absolute;top:-12px;right:-12px;width:32px;height:32px;border-radius:50%;border:0;background:var(--texto);color:var(--fondo);font-size:1.2rem;line-height:1;cursor:pointer}
 .cuerpo{overflow-y:auto;min-height:0}
-.grupo{background:var(--campo);border:1px solid var(--linea);border-radius:12px;margin-bottom:12px}
-.grupo h3{margin:0;padding:12px 14px;font-size:.95rem;font-weight:700;border-bottom:1px solid var(--linea)}
-.fa{display:flex;align-items:center;gap:12px;padding:11px 14px;color:var(--texto2)}
-.fa.v{flex-direction:column;align-items:stretch;gap:6px}
-.cab{display:flex;justify-content:space-between}
-input[type=range]{width:100%;accent-color:var(--texto)}
-.int{appearance:none;-webkit-appearance:none;flex:none;width:40px;height:22px;border-radius:11px;background:var(--linea);position:relative;cursor:pointer}
-.int::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--gris)}
-.int:checked{background:var(--texto)}
-.int:checked::after{left:21px;background:var(--fondo)}
-.tecla{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;color:var(--texto2)}
-.tecla button{min-width:100px;padding:8px 10px;background:var(--fondo);border:1px solid var(--linea);border-radius:8px;cursor:pointer}
 .temas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .tema{padding:0;border:2px solid var(--linea);border-radius:12px;overflow:hidden;cursor:pointer;background:none;text-align:center}
 .tema[aria-pressed="true"]{border-color:var(--texto)}
@@ -133,9 +119,68 @@ input[type=range]{width:100%;accent-color:var(--texto)}
 .vacio{text-align:center;padding:48px 16px}
 .vacio h3{margin:0 0 8px;font-family:"Krona Logo","Krona One",system-ui,sans-serif;font-size:1.05rem;font-weight:400;letter-spacing:.02em}.vacio p{margin:6px 0;color:var(--texto2)}.vacio small{color:var(--gris)}
 kbd{padding:1px 8px;border:1px solid var(--texto);border-radius:6px;font:inherit}
-.rank{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--linea);color:var(--texto2);font-variant-numeric:tabular-nums}
-.rank b{color:var(--gris);font-weight:500;width:32px}.rank span{flex:1}
+.modal.aj,#m-controles,#m-top{width:min(560px,100%)}
+.modal>.tabs{margin:0 -24px;padding:0 24px}
+.modal .tabs+.cuerpo{padding-top:16px}
+.cuerpo{scrollbar-width:thin;scrollbar-color:var(--linea) transparent}
+.sub{margin:-6px 0 16px;color:var(--gris);font-size:.85rem}
+.bloque{margin-bottom:16px}
+.grupo{background:var(--campo);border:1px solid var(--linea);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.grupo h3{margin:0;padding:12px 16px;font-size:.95rem;font-weight:700;border-bottom:1px solid var(--linea)}
+.fa{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 16px;border-bottom:1px solid var(--linea);cursor:pointer}
+.fa:last-child{border-bottom:0}
+.fa.v{display:block;cursor:default}
+.txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.txt b{font-weight:600;color:var(--texto)}
+.txt small{color:var(--gris);font-size:.8rem;line-height:1.35}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.fa.v .cab{margin-bottom:14px}
+.pill{min-width:56px;padding:4px 10px;border-radius:999px;background:var(--hover);color:var(--texto);font-size:.82rem;text-align:center;font-variant-numeric:tabular-nums}
+.pill:empty{display:none}
+.int{-webkit-appearance:none;appearance:none;flex:none;width:42px;height:24px;margin:0;border-radius:12px;background:var(--linea);position:relative;cursor:pointer}
+.int::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--gris)}
+.int:checked{background:var(--texto)}
+.int:checked::after{left:21px;background:var(--fondo)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:6px;margin:0;border-radius:3px;cursor:pointer;background:linear-gradient(to right,var(--texto) var(--p,50%),var(--linea) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--texto);border:3px solid var(--modal);box-shadow:0 0 0 1px var(--linea)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--texto);border:3px solid var(--modal)}
+input[type=range]::-moz-range-track{background:transparent}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--campo);border:1px solid var(--linea)}
+.seg button{flex:1;padding:9px 8px;border:0;border-radius:9px;background:none;color:var(--gris);font-weight:600;cursor:pointer}
+.seg button.activa{background:var(--texto);color:var(--fondo)}
+.pie-modal{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;padding-top:14px;border-top:1px solid var(--linea);color:var(--gris);font-size:.82rem}
+.tecla{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--linea);color:var(--texto2)}
+.tecla:last-child{border-bottom:0}
+.tecla button{min-width:104px;padding:7px 12px;border-radius:8px;border:1px solid var(--linea);border-bottom-width:3px;background:var(--fondo);color:var(--texto);font-weight:700;cursor:pointer}
+.tecla button.vacia{color:var(--gris);font-weight:500}
+.tecla button.esperando{border-color:var(--texto)}
+.tecla button.choque{color:#ff8a8a;border-color:#ff8a8a}
 .temp{margin:0;padding:10px 4px;font-size:.85rem;color:var(--gris)}
+.podio{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:end;gap:10px;padding:14px 0 18px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;text-align:center}
+.pod .corona{width:24px;height:24px;color:var(--texto)}
+.pod .foto{position:relative;width:70px;height:70px;padding:3px;border-radius:50%;margin-bottom:8px;background:linear-gradient(135deg,var(--texto2),var(--gris))}
+.pod.p1 .foto{width:96px;height:96px;background:linear-gradient(135deg,var(--logo1),var(--logo2))}
+.pod.p3 .foto{background:linear-gradient(135deg,var(--gris),var(--linea))}
+.pod img{display:block;width:100%;height:100%;border-radius:50%}
+.pod .pos{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);min-width:24px;height:24px;padding:0 6px;border-radius:12px;display:grid;place-items:center;background:var(--texto);color:var(--fondo);font-size:.8rem;font-weight:700}
+.pod .nom{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.pod .xp{color:var(--gris);font-size:.82rem;font-variant-numeric:tabular-nums}
+#lista-top{max-height:min(32vh,290px)}
+.rank{display:grid;grid-template-columns:30px 38px 1fr auto;align-items:center;gap:12px;padding:9px 6px;border-bottom:1px solid var(--linea);color:var(--texto2);font-variant-numeric:tabular-nums}
+.rank .n{text-align:center;color:var(--gris)}
+.rank img,.rank .av{display:block;width:38px;height:38px;border-radius:50%}
+.rank .nm{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.rank .nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--texto)}
+.rank .nm small{color:var(--gris)}
+.rank .xp{font-weight:600;color:var(--texto)}
+.yo{margin-top:10px;padding:10px 12px;border:1px solid var(--linea);border-radius:12px;background:var(--hover)}
+#fps{position:fixed;top:14px;left:14px;z-index:15;padding:6px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--linea);font-size:.8rem;font-variant-numeric:tabular-nums}
+body.sin-arena .arena{display:none}
+body.ligero .panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--modal)}
+body.ligero #velo{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.72)}
+body.ligero .halo{display:none}
+body.ligero .logo{filter:none}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;max-width:90vw;padding:10px 16px;border-radius:10px;background:var(--texto);color:var(--fondo);opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.ver{opacity:1}
 @media (max-width:1060px),(max-height:640px){
@@ -216,27 +261,12 @@ html,body{overflow-y:auto}
     <div class="cuerpo"><div class="rejilla" id="vista-skins"></div></div>
   </section>
 
-  <section class="modal" id="m-ajustes" role="dialog" aria-modal="true" aria-label="Settings" hidden>
+  <section class="modal aj" id="m-ajustes" role="dialog" aria-modal="true" aria-label="Settings" hidden>
     <button class="cerrar" aria-label="Close">×</button>
     <h2>Settings</h2>
-    <div class="cuerpo">
-      <div class="grupo"><h3>Interface</h3>
-        <label class="fa"><input type="checkbox" class="int" data-clave="cuadricula" checked>Show grid</label>
-      </div>
-      <div class="grupo"><h3>Graphics</h3>
-        <label class="fa"><input type="checkbox" class="int" data-clave="gpu" checked>GPU rendering</label>
-        <div class="fa v"><div class="cab"><span>Resolution</span><output></output></div><input type="range" data-clave="resolucion" data-u="%" min="25" max="100" value="100"></div>
-        <label class="fa"><input type="checkbox" class="int" data-clave="suavizado" checked>Anti-aliasing</label>
-        <div class="fa v"><div class="cab"><span>Draw delay</span><output></output></div><input type="range" data-clave="retraso" data-u="ms" min="0" max="300" value="120"></div>
-        <label class="fa"><input type="checkbox" class="int" data-clave="latencia">Low latency</label>
-        <label class="fa"><input type="checkbox" class="int" data-clave="comer" checked>Show eat animation</label>
-      </div>
-      <div class="grupo"><h3>Game</h3>
-        <label class="fa"><input type="checkbox" class="int" data-clave="reaparecer">Auto respawn</label>
-        <label class="fa"><input type="checkbox" class="int" data-clave="descongelar" checked>Unfreeze on mouse move</label>
-        <div class="fa v"><div class="cab"><span>Replay length</span><output></output></div><input type="range" data-clave="duracion" data-u="s" min="2" max="20" value="8"></div>
-      </div>
-    </div>
+    <div class="tabs" id="aj-tabs"><button class="activa" data-vista="aj-interface">Interface</button><button data-vista="aj-graficos">Graphics</button><button data-vista="aj-juego">Game</button><button data-vista="aj-audio">Audio</button></div>
+    <div class="cuerpo" id="aj-cuerpo"></div>
+    <div class="pie-modal"><span>Changes save automatically.</span><button class="boton" id="aj-reset" type="button">Reset to defaults</button></div>
   </section>
 
   <section class="modal" id="m-temas" role="dialog" aria-modal="true" aria-label="Themes" hidden>
@@ -248,7 +278,9 @@ html,body{overflow-y:auto}
   <section class="modal" id="m-controles" role="dialog" aria-modal="true" aria-label="Controls" hidden>
     <button class="cerrar" aria-label="Close">×</button>
     <h2>Controls</h2>
+    <p class="sub">Click a key, then press the new one. Esc or Backspace clears it.</p>
     <div class="cuerpo" id="lista-teclas"></div>
+    <div class="pie-modal"><span>Keys in red are used twice.</span><button class="boton" id="teclas-reset" type="button">Reset to defaults</button></div>
   </section>
 
   <section class="modal ancha" id="m-replays" role="dialog" aria-modal="true" aria-label="Replays" hidden>
@@ -272,11 +304,14 @@ html,body{overflow-y:auto}
     <h2>Top</h2>
     <div class="tabs" id="temporadas"><button>All seasons</button><button class="activa">Season 1</button></div>
     <div class="tabs" id="modos"><button class="activa">Total</button><button>FFA</button><button>Ultrasplit</button><button>Megasplit</button><button>FinitSplit</button><button>Self feed</button></div>
-    <p class="temp">Nov 1 – Nov 30, 2026 · Ends in 2 days</p>
+    <p class="temp" id="top-fecha"></p>
+    <div class="podio" id="podio"></div>
     <div class="cuerpo" id="lista-top"></div>
-    <p class="temp">Sample leaderboard until the game is online.</p>
+    <div class="rank yo" id="top-yo"></div>
+    <p class="temp">Sample leaderboard with illustrated avatars, until the game is online.</p>
   </section>
 </div>
+<div id="fps" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -415,18 +450,109 @@ $("velo").addEventListener("click", (e) => { if (e.target === $("velo")) cerrar(
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
 
 // Settings
+const AJ = [
+  ["interface", [
+    ["cuadricula", "toggle", "Show grid", "Draw the arena grid in the background.", true],
+    ["arena", "toggle", "Background arena", "Show the ghost cells and food behind the menu.", true],
+    ["ligero", "toggle", "Lite mode", "Turn off blur and glow effects for smoother performance.", false],
+    ["fps", "toggle", "Show FPS counter", "Display your frame rate in the corner.", false]]],
+  ["graficos", [
+    ["gpu", "toggle", "GPU rendering", "Use hardware acceleration to draw the game.", true],
+    ["resolucion", "slider", "Resolution", "Lower it to gain FPS on slower devices.", 100, 25, 100, "%"],
+    ["suavizado", "toggle", "Anti-aliasing", "Smooth the edges of cells.", true],
+    ["retraso", "slider", "Draw delay", "Higher values make movement look smoother.", 120, 0, 300, "ms"],
+    ["latencia", "toggle", "Low latency", "Favor quick response over smooth movement.", false],
+    ["comer", "toggle", "Eat animation", "Show cells being absorbed.", true]]],
+  ["juego", [
+    ["reaparecer", "toggle", "Auto respawn", "Rejoin right after you die.", false],
+    ["descongelar", "toggle", "Unfreeze on mouse move", "Resume moving as soon as you move the mouse.", true],
+    ["nombres", "toggle", "Show names", "Display player names on cells.", true],
+    ["masa", "toggle", "Show mass", "Display the mass of each cell.", false],
+    ["duracion", "slider", "Replay length", "Seconds saved when you record a replay.", 8, 2, 20, "s"]]],
+  ["audio", [
+    ["vol", "slider", "Master volume", "", 70, 0, 100, "%"],
+    ["sfx", "slider", "Effects", "", 80, 0, 100, "%"],
+    ["musica", "slider", "Music", "", 40, 0, 100, "%"],
+    ["silencio", "toggle", "Mute in background", "Silence sounds when this tab is hidden.", true]]]
+];
+const PRESETS = {
+  Low: { gpu: true, resolucion: 50, suavizado: false, retraso: 60, latencia: true, comer: false, ligero: true },
+  Balanced: { gpu: true, resolucion: 75, suavizado: true, retraso: 120, latencia: false, comer: true, ligero: false },
+  High: { gpu: true, resolucion: 100, suavizado: true, retraso: 120, latencia: false, comer: true, ligero: false }
+};
+const DEF = {}, ctl = {};
+AJ.forEach((g) => g[1].forEach((it) => { DEF[it[0]] = it[4]; }));
 let ajustes = {};
 try { ajustes = JSON.parse(leer("artemys_ajustes2", "{}")); } catch (_) {}
-const efectos = () => document.body.classList.toggle("con-rejilla", ajustes.cuadricula !== false);
-document.querySelectorAll("[data-clave]").forEach((el) => {
-  const k = el.dataset.clave, ch = el.type === "checkbox";
-  if (k in ajustes) { if (ch) el.checked = ajustes[k]; else el.value = ajustes[k]; }
-  const salida = el.parentElement.querySelector("output");
-  const mostrar = () => { if (salida) salida.textContent = el.value + el.dataset.u; };
-  mostrar();
-  el.addEventListener("input", () => { ajustes[k] = ch ? el.checked : Number(el.value); guardar("artemys_ajustes2", JSON.stringify(ajustes)); mostrar(); efectos(); });
+const val = (k) => (k in ajustes ? ajustes[k] : DEF[k]);
+const guardarAj = () => guardar("artemys_ajustes2", JSON.stringify(ajustes));
+let fpsId = 0;
+function contadorFps(on) {
+  const e = $("fps"); e.hidden = !on; cancelAnimationFrame(fpsId);
+  if (!on) return;
+  let t0 = performance.now(), n = 0;
+  const bucle = (t) => { n++; if (t - t0 >= 500) { e.textContent = Math.round(n * 1000 / (t - t0)) + " FPS"; n = 0; t0 = t; } fpsId = requestAnimationFrame(bucle); };
+  fpsId = requestAnimationFrame(bucle);
+}
+function efectos() {
+  document.body.classList.toggle("con-rejilla", val("cuadricula"));
+  document.body.classList.toggle("sin-arena", !val("arena"));
+  document.body.classList.toggle("ligero", val("ligero"));
+  contadorFps(val("fps"));
+}
+function pintarCtl(k) {
+  const c = ctl[k], v = val(k);
+  if (c.tipo === "toggle") c.el.checked = v;
+  else { c.el.value = v; c.el.style.setProperty("--p", ((v - c.min) / (c.max - c.min) * 100) + "%"); c.out.textContent = v + c.u; }
+}
+function marcarPreset() {
+  const act = Object.keys(PRESETS).find((n) => Object.keys(PRESETS[n]).every((k) => val(k) === PRESETS[n][k]));
+  $("aj-presets").querySelectorAll("button").forEach((b) => b.classList.toggle("activa", b.dataset.p === act));
+  $("aj-custom").textContent = act ? "" : "Custom";
+}
+function cambiar(k, v) { ajustes[k] = v; guardarAj(); pintarCtl(k); efectos(); marcarPreset(); }
+function filaAj(it) {
+  const tipo = it[1], f = document.createElement(tipo === "toggle" ? "label" : "div");
+  f.className = "fa" + (tipo === "slider" ? " v" : "");
+  const txt = document.createElement("span"); txt.className = "txt";
+  const b = document.createElement("b"); b.textContent = it[2]; txt.appendChild(b);
+  if (it[3]) { const sm = document.createElement("small"); sm.textContent = it[3]; txt.appendChild(sm); }
+  const el = document.createElement("input");
+  if (tipo === "toggle") {
+    el.type = "checkbox"; el.className = "int";
+    el.addEventListener("change", () => cambiar(it[0], el.checked));
+    f.append(txt, el); ctl[it[0]] = { tipo: tipo, el: el };
+  } else {
+    el.type = "range"; el.min = it[5]; el.max = it[6];
+    const out = document.createElement("output"); out.className = "pill";
+    const cab = document.createElement("div"); cab.className = "cab"; cab.append(txt, out);
+    el.addEventListener("input", () => cambiar(it[0], Number(el.value)));
+    f.append(cab, el); ctl[it[0]] = { tipo: tipo, el: el, out: out, min: it[5], max: it[6], u: it[7] };
+  }
+  return f;
+}
+function bloquePresets() {
+  const w = document.createElement("div"); w.className = "bloque";
+  w.innerHTML = '<div class="cab"><span class="txt"><b>Quality preset</b><small>One tap to tune the options below.</small></span><span class="pill" id="aj-custom"></span></div><div class="seg" id="aj-presets"></div>';
+  const seg = w.querySelector("#aj-presets");
+  Object.keys(PRESETS).forEach((n) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.dataset.p = n;
+    b.onclick = () => { Object.keys(PRESETS[n]).forEach((k) => { ajustes[k] = PRESETS[n][k]; pintarCtl(k); }); guardarAj(); efectos(); marcarPreset(); };
+    seg.appendChild(b);
+  });
+  return w;
+}
+AJ.forEach((g, gi) => {
+  const pane = document.createElement("div"); pane.id = "aj-" + g[0]; pane.hidden = gi !== 0;
+  if (g[0] === "graficos") pane.appendChild(bloquePresets());
+  const caja = document.createElement("div"); caja.className = "grupo";
+  g[1].forEach((it) => caja.appendChild(filaAj(it)));
+  pane.appendChild(caja); $("aj-cuerpo").appendChild(pane);
 });
-efectos();
+pestanas("aj-tabs");
+Object.keys(ctl).forEach(pintarCtl);
+$("aj-reset").onclick = () => { ajustes = {}; guardarAj(); Object.keys(ctl).forEach(pintarCtl); efectos(); marcarPreset(); avisar("Settings restored to defaults."); };
+efectos(); marcarPreset();
 
 // Arena: ghost cells (tone on tone) + food pellets, drawn once, no animation
 function dibujarArena() {
@@ -459,8 +585,14 @@ function dibujarArena() {
   });
   const tonos = ["99,102,241", "236,72,153", "16,185,129", "245,158,11", "6,182,212", "239,68,68", "168,85,247", "132,204,22"];
   for (let i = 0, n = Math.round(w * h / 9000); i < n; i++) {
+    let x = 0, y = 0, fuera = false;
+    for (let t = 0; t < 12 && !fuera; t++) {
+      x = azar() * w; y = azar() * h;
+      fuera = kept.every((c) => Math.hypot(x - c.x, y - c.y) > c.r + 6);
+    }
+    if (!fuera) continue;
     cx.fillStyle = "rgba(" + tonos[i % tonos.length] + "," + (.5 + azar() * .4) + ")";
-    cx.beginPath(); cx.arc(azar() * w, azar() * h, 1.6 + azar() * 1.2, 0, 6.2832); cx.fill();
+    cx.beginPath(); cx.arc(x, y, 1.6 + azar() * 1.2, 0, 6.2832); cx.fill();
   }
 }
 addEventListener("resize", dibujarArena);
@@ -481,42 +613,97 @@ temas.forEach((t) => {
 aplicarTema(leer("artemys_tema", "oscuro"));
 
 // Controls
-const grupos = [
+const GT = [
   ["Game", [["alimentar", "Feed", "None"], ["continuo", "Feed macro", "W"], ["reaparecer", "Respawn", "N"], ["auto", "Toggle auto respawn", "None"], ["detener", "Stop movement", "None"], ["bloqueo", "Spectate lock", "Q"], ["replay", "Save replay", "R"]]],
-  ["Split", [["dividir", "Split", "Space"], ["doble", "Double split", "None"], ["cuadruple", "Quad split", "None"]]]
+  ["Split", [["dividir", "Split", "Space"], ["doble", "Double split", "None"], ["cuadruple", "Quad split", "None"]]],
+  ["View", [["nombres", "Toggle names", "None"], ["masa", "Toggle mass", "None"], ["chat", "Open chat", "Enter"], ["minimapa", "Toggle minimap", "M"]]]
 ];
+const DT = {}, NOM = {}, botonesTecla = {};
+GT.forEach((g) => g[1].forEach((f) => { DT[f[0]] = f[2]; NOM[f[0]] = f[1]; }));
 let teclas = {};
 try { teclas = JSON.parse(leer("artemys_teclas2", "{}")); } catch (_) {}
-grupos.forEach((g) => {
+const tecla = (id) => teclas[id] || DT[id];
+const bonito = (k) => ({ ArrowUp: "↑", ArrowDown: "↓", ArrowLeft: "←", ArrowRight: "→", " ": "Space" }[k] || (k.length === 1 ? k.toUpperCase() : k));
+function pintarTeclas() {
+  const usos = {};
+  Object.keys(DT).forEach((id) => { const v = tecla(id); if (v !== "None") (usos[v] = usos[v] || []).push(id); });
+  Object.keys(DT).forEach((id) => {
+    const b = botonesTecla[id], v = tecla(id);
+    b.textContent = v; b.classList.toggle("vacia", v === "None"); b.classList.toggle("choque", v !== "None" && usos[v].length > 1);
+  });
+  $("tecla-replay").textContent = tecla("replay");
+}
+let cancelarEspera = null;
+function capturar(id) {
+  if (cancelarEspera) cancelarEspera();
+  const b = botonesTecla[id]; b.textContent = "Press a key…"; b.classList.add("esperando");
+  const terminar = () => { document.removeEventListener("keydown", esperar, true); b.classList.remove("esperando"); cancelarEspera = null; pintarTeclas(); };
+  const esperar = (ev) => {
+    ev.preventDefault(); ev.stopPropagation();
+    const k = ev.key, v = k === "Escape" || k === "Backspace" || k === "Delete" ? "None" : bonito(k);
+    teclas[id] = v; guardar("artemys_teclas2", JSON.stringify(teclas)); terminar();
+    if (v !== "None") { const otro = Object.keys(DT).find((o) => o !== id && tecla(o) === v); if (otro) avisar("“" + v + "” is also used by “" + NOM[otro] + "”."); }
+  };
+  cancelarEspera = terminar;
+  document.addEventListener("keydown", esperar, true);
+}
+GT.forEach((g) => {
   const caja = document.createElement("div"), t = document.createElement("h3");
   caja.className = "grupo"; t.textContent = g[0]; caja.appendChild(t);
   g[1].forEach((f) => {
     const fila = document.createElement("div"), n = document.createElement("span"), b = document.createElement("button");
-    fila.className = "tecla"; n.textContent = f[1]; b.type = "button"; b.textContent = teclas[f[0]] || f[2];
-    b.onclick = () => {
-      b.textContent = "Press a key…";
-      const esperar = (ev) => {
-        ev.preventDefault(); ev.stopPropagation();
-        const k = ev.key;
-        const v = k === "Escape" || k === "Backspace" || k === "Delete" ? "None" : k === " " ? "Space" : k.length === 1 ? k.toUpperCase() : k;
-        teclas[f[0]] = v; b.textContent = v; guardar("artemys_teclas2", JSON.stringify(teclas));
-        if (f[0] === "replay") $("tecla-replay").textContent = v;
-        document.removeEventListener("keydown", esperar, true);
-      };
-      document.addEventListener("keydown", esperar, true);
-    };
-    fila.append(n, b); caja.appendChild(fila);
+    fila.className = "tecla"; n.textContent = f[1]; b.type = "button"; b.onclick = () => capturar(f[0]);
+    botonesTecla[f[0]] = b; fila.append(n, b); caja.appendChild(fila);
   });
   $("lista-teclas").appendChild(caja);
 });
-if (teclas.replay) $("tecla-replay").textContent = teclas.replay;
+$("teclas-reset").onclick = () => { if (cancelarEspera) cancelarEspera(); teclas = {}; guardar("artemys_teclas2", "{}"); pintarTeclas(); avisar("Controls restored to defaults."); };
+pintarTeclas();
 
-// Top
-for (let i = 1; i <= 8; i++) {
-  const f = document.createElement("div"); f.className = "rank";
-  f.innerHTML = "<b>" + i + ".</b><span>—</span><span style='flex:none'>0 XP</span>";
-  $("lista-top").appendChild(f);
+// Top (sample data)
+const JUG = [["Nyx", "ART"], ["Orion", "LNA"], ["Selene", "ART"], ["Kaito", "RYU"], ["Mira", ""], ["Tarek", "DNE"], ["Luna_Vex", "LNA"], ["Zephyr", ""], ["Kora", "RYU"], ["Dante", "DNE"], ["Aiko", "ART"], ["Rafa", ""], ["Nova", "LNA"], ["Blitz", ""], ["Elio", "RYU"]];
+const BASEXP = [48210, 41880, 37425, 33960, 30512, 27844, 25190, 22731, 20364, 18052, 15927, 13640, 11208, 9415, 7320];
+const sr = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const fmt = (n) => n.toLocaleString("en-US");
+function avatar(i) {
+  const h1 = (i * 47 + 20) % 360, h2 = (h1 + 40) % 360, est = i % 3;
+  const piel = ["#f1c9a5", "#e0ac84", "#c68642", "#8d5524", "#f5d7bd"][i % 5], pelo = ["#2b2320", "#5a3825", "#caa66a", "#1b1b1f", "#7a2e2e"][(i * 3) % 5];
+  const atras = est === 1 ? '<path d="M19 28c0-11 5-16 13-16s13 5 13 16v15H19z" fill="' + pelo + '"/>' : "";
+  const moño = est === 2 ? '<circle cx="32" cy="11" r="5" fill="' + pelo + '"/>' : "";
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(' + h1 + ' 70% 58%)"/><stop offset="1" stop-color="hsl(' + h2 + ' 70% 36%)"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/>' + atras + moño + '<path d="M8 64c2-14 12-20 24-20s22 6 24 20z" fill="hsl(' + h2 + ' 35% 20%)"/><circle cx="32" cy="27" r="11" fill="' + piel + '"/><path d="M20.5 26c0-8 5-12.500 11.500-12.500s11.500 4.500 11.500 12.500c-3-4-7-5-11.500-5s-8.500 1-11.500 5z" fill="' + pelo + '"/></svg>';
+  return "data:image/svg+xml," + encodeURIComponent(svg);
 }
+function pintarTop() {
+  const m = [...$("modos").children].findIndex((b) => b.classList.contains("activa"));
+  const t = [...$("temporadas").children].findIndex((b) => b.classList.contains("activa"));
+  $("top-fecha").textContent = t === 0 ? "All time" : "Nov 1 – Nov 30, 2026 · Ends in 2 days";
+  const lista = JUG.map((j, i) => ({ i: i, nombre: j[0], tag: j[1], xp: Math.round(BASEXP[i] * (m ? 0.35 + sr(m * 31 + i) * 0.8 : 1) * (t === 0 ? 5.4 : 1)) })).sort((a, b) => b.xp - a.xp);
+  const pod = $("podio"); pod.innerHTML = "";
+  [1, 0, 2].forEach((r) => {
+    const j = lista[r], d = document.createElement("div"); d.className = "pod p" + (r + 1);
+    d.innerHTML = (r === 0 ? '<svg class="corona" viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>' : "") + '<div class="foto"><img alt=""><span class="pos"></span></div><span class="nom"></span><span class="xp"></span>';
+    const im = d.querySelector("img"); im.src = avatar(j.i); im.alt = "Profile photo of " + j.nombre;
+    d.querySelector(".pos").textContent = r + 1; d.querySelector(".nom").textContent = j.nombre; d.querySelector(".xp").textContent = fmt(j.xp) + " XP";
+    pod.appendChild(d);
+  });
+  const ul = $("lista-top"); ul.innerHTML = "";
+  lista.slice(3).forEach((j, k) => {
+    const f = document.createElement("div"); f.className = "rank";
+    f.innerHTML = '<span class="n"></span><img alt=""><span class="nm"><b></b><small></small></span><span class="xp"></span>';
+    f.querySelector(".n").textContent = k + 4;
+    const im = f.querySelector("img"); im.src = avatar(j.i); im.alt = "Profile photo of " + j.nombre;
+    f.querySelector("b").textContent = j.nombre; f.querySelector("small").textContent = j.tag ? "[" + j.tag + "]" : "No clan";
+    f.querySelector(".xp").textContent = fmt(j.xp) + " XP"; ul.appendChild(f);
+  });
+  const yo = $("top-yo");
+  yo.innerHTML = '<span class="n">—</span><span class="av"></span><span class="nm"><b></b><small>Unranked</small></span><span class="xp">0 XP</span>';
+  yo.querySelector(".av").style.background = todas()[skin][1];
+  yo.querySelector("b").textContent = $("apodo").value.trim() || "Guest";
+}
+$("temporadas").addEventListener("click", pintarTop);
+$("modos").addEventListener("click", pintarTop);
+document.querySelector('[data-modal="m-top"]').addEventListener("click", pintarTop);
+pintarTop();
 </script>
 </body>
 </html>
