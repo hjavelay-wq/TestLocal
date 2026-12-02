@@ -8,16 +8,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--campo-gris:#1e1e20;--campo-gris-f:#2a2a2d;--vineta:rgba(0,0,0,.65);--est-op:1;--estrella:255,255,255;--logo1:#fff;--logo2:#767676;--glow:38%;--sombra:rgba(0,0,0,.3);--fondo:#050505;--panel:rgba(255,255,255,.04);--modal:#131313;--campo:rgba(255,255,255,.04);--linea:rgba(255,255,255,.1);--texto:#f2f2f2;--texto2:#c4c4c4;--gris:#8a8a8a;--hover:rgba(255,255,255,.07);--rej:rgba(255,255,255,.04);--orbe:.26;--anillo:rgba(255,255,255,.07)}
+:root{--campo-gris:#1e1e20;--campo-gris-f:#2a2a2d;--vineta:rgba(0,0,0,.65);--est-op:1;--estrella:255,255,255;--logo1:#fff;--logo2:#767676;--glow:38%;--sombra:rgba(0,0,0,.3);--fondo:#000;--panel:rgba(255,255,255,.04);--modal:#131313;--campo:rgba(255,255,255,.04);--linea:rgba(255,255,255,.1);--texto:#f2f2f2;--texto2:#c4c4c4;--gris:#8a8a8a;--hover:rgba(255,255,255,.07);--rej:rgba(255,255,255,.04);--orbe:.26;--anillo:rgba(255,255,255,.07)}
 :root[data-tema="grafito"]{--campo-gris:#2f2f34;--campo-gris-f:#3b3b41;--fondo:#1c1c1f;--panel:rgba(255,255,255,.05);--modal:#26262a;--linea:rgba(255,255,255,.12);--gris:#9a9a9f;--orbe:.22;--anillo:rgba(255,255,255,.09)}
 :root[data-tema="claro"]{--campo-gris:#dcdcdc;--campo-gris-f:#cfcfcf;--vineta:rgba(255,255,255,.4);--est-op:.8;--estrella:30,30,30;--logo1:#161616;--logo2:#9c9c9c;--glow:16%;--sombra:rgba(0,0,0,.12);--fondo:#ececec;--panel:rgba(255,255,255,.72);--modal:#fafafa;--campo:rgba(0,0,0,.04);--linea:rgba(0,0,0,.12);--texto:#121212;--texto2:#3a3a3a;--gris:#6a6a6a;--hover:rgba(0,0,0,.06);--rej:rgba(0,0,0,.06);--orbe:.18;--anillo:rgba(0,0,0,.08)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden}
-body{background-color:var(--fondo);background-image:radial-gradient(ellipse 70% 50% at 50% -10%,rgba(255,255,255,.07),transparent 70%);color:var(--texto);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;-webkit-user-select:none;user-select:none}
+body{background-color:var(--fondo);color:var(--texto);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;-webkit-user-select:none;user-select:none}
 input,#apodo{-webkit-user-select:text;user-select:text}
 svg{-webkit-user-drag:none}
-body.con-rejilla{background-image:linear-gradient(var(--rej) 1px,transparent 1px),linear-gradient(90deg,var(--rej) 1px,transparent 1px);background-size:40px 40px}
 :root[data-tema="claro"] .arena{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 .arena canvas{position:absolute;inset:0;width:100%;height:100%}
 .arena::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,var(--vineta) 100%)}
@@ -533,7 +532,6 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); 
 // Settings
 const AJ = [
   ["interface", [
-    ["cuadricula", "toggle", "Show grid", "Draw the arena grid in the background.", true],
     ["efectos", "toggle", "Menu effects", "Slide, ripple and loading animations in the menu.", true],
     ["arena", "toggle", "Background arena", "Show the ghost cells and food behind the menu.", true],
     ["ligero", "toggle", "Lite mode", "Turn off blur and glow effects for smoother performance.", false],
@@ -577,7 +575,6 @@ function contadorFps(on) {
   fpsId = requestAnimationFrame(bucle);
 }
 function efectos() {
-  document.body.classList.toggle("con-rejilla", val("cuadricula"));
   document.body.classList.toggle("sin-arena", !val("arena"));
   document.body.classList.toggle("ligero", val("ligero"));
   document.body.classList.toggle("sin-efectos", !val("efectos"));
@@ -681,7 +678,7 @@ function dibujarArena() {
 addEventListener("resize", dibujarArena);
 
 // Themes
-const temas = [["oscuro", "Dark", "#050505", "#f2f2f2"], ["grafito", "Graphite", "#1c1c1f", "#f2f2f2"], ["claro", "Light", "#ececec", "#121212"]];
+const temas = [["oscuro", "Dark", "#000000", "#f2f2f2"], ["grafito", "Graphite", "#1c1c1f", "#f2f2f2"], ["claro", "Light", "#ececec", "#121212"]];
 function aplicarTema(t) {
   document.documentElement.dataset.tema = t; guardar("artemys_tema", t); dibujarArena();
   document.querySelectorAll(".tema").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === t));
