@@ -50,11 +50,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--texto);outline-
 .tabs button.activa{color:var(--texto);border-bottom-color:var(--texto)}
 .panel>.tabs:first-child{border-top:0}
 .titulo+.tabs{border-top:1px solid var(--linea)}
-#lista-salas{list-style:none;margin:0;padding:0}
-.sala{width:100%;display:flex;justify-content:space-between;padding:14px 18px;background:none;border:0;border-bottom:1px solid var(--linea);color:var(--texto2);cursor:pointer;text-align:left;transition:background-color .15s}
+#lista-salas{position:relative;list-style:none;margin:0;padding:0}
+.sala{position:relative;overflow:hidden;width:100%;display:flex;justify-content:space-between;padding:14px 18px;background:none;border:0;border-bottom:1px solid var(--linea);color:var(--texto2);cursor:pointer;text-align:left;transition:background-color .15s}
 .sala:hover{background:var(--hover)}
 .sala i{font-style:normal;color:var(--gris);font-variant-numeric:tabular-nums}
-.sala.sel{background:var(--texto);color:var(--fondo);font-weight:700}
+.sala.sel{background:transparent;color:var(--fondo);font-weight:700}
+.sala.sel:hover{background:transparent}
 .sala.sel i{color:var(--fondo);opacity:.6}
 .nota{margin:0;padding:12px 18px;font-size:.8rem;color:var(--gris)}
 .centro{padding:0 4px}
@@ -196,6 +197,31 @@ body.ligero .panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:
 body.ligero #velo{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.72)}
 body.ligero .halo{display:none}
 body.ligero .logo{filter:none}
+#regiones{position:relative}
+#regiones button.activa{border-bottom-color:transparent}
+.barra-tab{position:absolute;left:0;bottom:0;height:2px;width:calc(100% / var(--n,2));background:var(--texto);transform:translateX(calc(var(--i,0) * 100%));transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.marcador{position:absolute;left:0;right:0;top:0;height:var(--h,48px);background:var(--texto);transform:translateY(var(--y,0));transition:transform .3s cubic-bezier(.4,0,.2,1),height .2s;z-index:0;pointer-events:none}
+.marcador.sin-trans{transition:none}
+#lista-salas li:not(.marcador){position:relative;z-index:1}
+#lista-salas li.entra{animation:entra .34s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+.sala span:first-child{transition:transform .18s}
+.sala:hover span:first-child{transform:translateX(5px)}
+.onda-clic{position:absolute;width:12px;height:12px;border-radius:50%;background:currentColor;opacity:.28;transform:translate(-50%,-50%) scale(0);animation:onda .6s ease-out forwards;pointer-events:none}
+.boton.cargando{pointer-events:none}
+.boton.cargando::after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:giro .7s linear infinite}
+.hero-caja.pulso::before,.hero-caja.pulso::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--halo,#fff);pointer-events:none;animation:onda-hero 1.2s ease-out infinite}
+.hero-caja.pulso::after{animation-delay:.55s}
+.hero-caja.pulso .celula{animation:latido .5s ease-in-out infinite alternate}
+#apodo.sacude{animation:sacude .42s}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes onda{to{transform:translate(-50%,-50%) scale(28);opacity:0}}
+@keyframes giro{to{transform:rotate(360deg)}}
+@keyframes onda-hero{from{transform:scale(1);opacity:.75}to{transform:scale(1.75);opacity:0}}
+@keyframes latido{to{transform:scale(1.045)}}
+@keyframes sacude{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+body.sin-efectos .barra-tab,body.sin-efectos .marcador{transition:none}
+body.sin-efectos #lista-salas li.entra,body.sin-efectos #apodo.sacude,body.sin-efectos .hero-caja.pulso .celula{animation:none}
+body.sin-efectos .onda-clic,body.sin-efectos .hero-caja.pulso::before,body.sin-efectos .hero-caja.pulso::after{display:none}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;max-width:90vw;padding:10px 16px;border-radius:10px;background:var(--texto);color:var(--fondo);opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.ver{opacity:1}
 @media (max-width:1060px),(max-height:640px){
@@ -206,7 +232,7 @@ html,body{overflow-y:auto}
 .barra{grid-template-columns:1fr;justify-items:center;gap:14px}
 .logo,.iconos{grid-column:1;justify-self:center}
 }
-@media (prefers-reduced-motion:reduce){#toast,.ib,.red,.tabs button,.sala,.boton{transition:none}}
+@media (prefers-reduced-motion:reduce){.barra-tab,.marcador{transition:none}#lista-salas li.entra,#apodo.sacude,.hero-caja.pulso .celula{animation:none}.onda-clic,.hero-caja.pulso::before,.hero-caja.pulso::after{display:none}#toast,.ib,.red,.tabs button,.sala,.boton{transition:none}}
 </style>
 </head>
 <body>
@@ -227,7 +253,7 @@ html,body{overflow-y:auto}
 
   <main class="paneles">
     <section class="panel" aria-label="Rooms">
-      <div class="tabs" id="regiones"><button class="activa">EU</button><button>NA</button></div>
+      <div class="tabs" id="regiones"><button class="activa">EU</button><button>NA</button><i class="barra-tab" aria-hidden="true"></i></div>
       <ul id="lista-salas"></ul>
       <p class="nota">Sample rooms: no server connected yet.</p>
     </section>
@@ -345,22 +371,51 @@ function pestanas(id) {
 }
 ["regiones", "temporadas", "modos"].forEach(pestanas);
 
-// Rooms
+// Rooms (with effects)
 const salas = [["FFA", "0 / 60"], ["Ultrasplit", "0 / 60"], ["Megasplit", "0 / 60"], ["FinitSplit", "0 / 60"], ["Self feed", "0 / 60"]];
 let sala = Number(leer("artemys_sala", "0"));
-function pintarSalas() {
+if (!salas[sala]) sala = 0;
+function onda(e, el) {
+  if (document.body.classList.contains("sin-efectos")) return;
+  const r = el.getBoundingClientRect(), o = document.createElement("span");
+  o.className = "onda-clic";
+  o.style.left = (e.clientX ? e.clientX - r.left : r.width / 2) + "px"; o.style.top = (e.clientY ? e.clientY - r.top : r.height / 2) + "px";
+  el.appendChild(o); o.addEventListener("animationend", () => o.remove());
+}
+function colocarMarcador(sinTrans) {
+  const ul = $("lista-salas"), m = ul.querySelector(".marcador"), li = ul.querySelectorAll("li:not(.marcador)")[sala];
+  if (!m || !li) return;
+  if (sinTrans) m.classList.add("sin-trans");
+  m.style.setProperty("--y", li.offsetTop + "px"); m.style.setProperty("--h", li.offsetHeight + "px");
+  if (sinTrans) requestAnimationFrame(() => requestAnimationFrame(() => m.classList.remove("sin-trans")));
+}
+function seleccionar(i) {
+  sala = i; guardar("artemys_sala", i);
+  $("lista-salas").querySelectorAll(".sala").forEach((b, k) => b.classList.toggle("sel", k === i));
+  colocarMarcador(false);
+}
+function pintarSalas(animar) {
   const ul = $("lista-salas"); ul.innerHTML = "";
-  salas.forEach((s, i) => {
+  const m = document.createElement("li"); m.className = "marcador"; m.setAttribute("aria-hidden", "true"); ul.appendChild(m);
+  salas.forEach((sa, i) => {
     const li = document.createElement("li"), b = document.createElement("button");
-    b.className = "sala" + (i === sala ? " sel" : "");
-    const n = document.createElement("span"); n.textContent = s[0];
-    const c = document.createElement("i"); c.textContent = s[1];
+    if (animar) { li.className = "entra"; li.style.setProperty("--d", (i * 45) + "ms"); }
+    b.type = "button"; b.className = "sala" + (i === sala ? " sel" : "");
+    const n = document.createElement("span"); n.textContent = sa[0];
+    const c = document.createElement("i"); c.textContent = sa[1];
     b.append(n, c);
-    b.onclick = () => { sala = i; guardar("artemys_sala", i); pintarSalas(); };
+    b.onclick = (e) => { onda(e, b); seleccionar(i); };
+    b.ondblclick = () => { seleccionar(i); entrar(); };
     li.appendChild(b); ul.appendChild(li);
   });
+  colocarMarcador(true);
 }
-pintarSalas();
+function moverBarraTab() {
+  const bs = [...$("regiones").querySelectorAll("button")];
+  $("regiones").style.setProperty("--n", bs.length); $("regiones").style.setProperty("--i", bs.findIndex((b) => b.classList.contains("activa")));
+}
+$("regiones").addEventListener("click", () => { moverBarraTab(); pintarSalas(true); });
+moverBarraTab(); pintarSalas(true);
 
 // Skins (name, gradient, halo color)
 const skins = [
@@ -441,13 +496,27 @@ pintarSkins();
 // Form and sign-in
 $("apodo").value = leer("artemys_apodo", "");
 $("etiqueta").value = leer("artemys_etiqueta", "");
-$("formulario").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const n = $("apodo").value.trim(), a = $("aviso");
-  if (!n) { a.className = "aviso error"; a.textContent = "Enter a nickname to play."; $("apodo").focus(); return; }
+let entrando = false;
+function entrar() {
+  const n = $("apodo").value.trim(), a = $("aviso"), campo = $("apodo");
+  if (!n) {
+    a.className = "aviso error"; a.textContent = "Enter a nickname to play."; campo.focus();
+    campo.classList.remove("sacude"); void campo.offsetWidth; campo.classList.add("sacude");
+    return;
+  }
+  if (entrando) return;
+  entrando = true; a.textContent = "";
   guardar("artemys_apodo", n); guardar("artemys_etiqueta", $("etiqueta").value.trim());
-  a.className = "aviso"; a.textContent = "Ready, " + n + ". The game will connect in the next step.";
-});
+  const btn = document.querySelector(".boton.principal"), region = document.querySelector("#regiones .activa").textContent;
+  const texto = btn.textContent;
+  btn.classList.add("cargando"); btn.textContent = "Joining " + region + " · " + salas[sala][0];
+  $("hero-caja").classList.add("pulso");
+  setTimeout(() => {
+    entrando = false; btn.classList.remove("cargando"); btn.textContent = texto; $("hero-caja").classList.remove("pulso");
+    a.className = "aviso"; a.textContent = "Ready, " + n + ". The game will connect in the next step.";
+  }, 1600);
+}
+$("formulario").addEventListener("submit", (e) => { e.preventDefault(); entrar(); });
 $("observar").onclick = () => avisar("Spectator mode will arrive with the game.");
 document.querySelectorAll(".red").forEach((b) => b.onclick = () => avisar("Sign in with " + b.dataset.red + " will be enabled once the game has a server."));
 document.querySelectorAll(".pronto").forEach((b) => b.onclick = () => avisar("Available once the game is ready."));
@@ -467,6 +536,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); 
 const AJ = [
   ["interface", [
     ["cuadricula", "toggle", "Show grid", "Draw the arena grid in the background.", true],
+    ["efectos", "toggle", "Menu effects", "Slide, ripple and loading animations in the menu.", true],
     ["arena", "toggle", "Background arena", "Show the ghost cells and food behind the menu.", true],
     ["ligero", "toggle", "Lite mode", "Turn off blur and glow effects for smoother performance.", false],
     ["fps", "toggle", "Show FPS counter", "Display your frame rate in the corner.", false]]],
@@ -490,9 +560,9 @@ const AJ = [
     ["silencio", "toggle", "Mute in background", "Silence sounds when this tab is hidden.", true]]]
 ];
 const PRESETS = {
-  Low: { gpu: true, resolucion: 50, suavizado: false, retraso: 60, latencia: true, comer: false, ligero: true },
-  Balanced: { gpu: true, resolucion: 75, suavizado: true, retraso: 120, latencia: false, comer: true, ligero: false },
-  High: { gpu: true, resolucion: 100, suavizado: true, retraso: 120, latencia: false, comer: true, ligero: false }
+  Low: { gpu: true, resolucion: 50, suavizado: false, retraso: 60, latencia: true, comer: false, ligero: true, efectos: false },
+  Balanced: { gpu: true, resolucion: 75, suavizado: true, retraso: 120, latencia: false, comer: true, ligero: false, efectos: true },
+  High: { gpu: true, resolucion: 100, suavizado: true, retraso: 120, latencia: false, comer: true, ligero: false, efectos: true }
 };
 const DEF = {}, ctl = {};
 AJ.forEach((g) => g[1].forEach((it) => { DEF[it[0]] = it[4]; }));
@@ -512,6 +582,7 @@ function efectos() {
   document.body.classList.toggle("con-rejilla", val("cuadricula"));
   document.body.classList.toggle("sin-arena", !val("arena"));
   document.body.classList.toggle("ligero", val("ligero"));
+  document.body.classList.toggle("sin-efectos", !val("efectos"));
   contadorFps(val("fps"));
 }
 function pintarCtl(k) {
