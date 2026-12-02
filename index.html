@@ -102,7 +102,7 @@ input::placeholder{color:var(--gris)}
 .skin .ok svg{width:14px;height:14px}
 #m-skins .cuerpo{max-height:min(54vh,430px)}
 .pie{margin:0;padding-top:10px;text-align:center;font-size:.78rem;color:var(--gris)}
-#velo{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#velo{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .modal{position:relative;width:min(440px,100%);max-height:86vh;background:var(--modal);border:1px solid var(--linea);border-radius:18px;padding:24px;display:flex;flex-direction:column}
 .modal.ancha{width:min(720px,100%)}
 .modal h2{margin:0 0 16px;font-family:"Krona Logo","Krona One",system-ui,sans-serif;font-size:1.2rem;font-weight:400;letter-spacing:.02em;line-height:1.2}
@@ -119,62 +119,77 @@ input::placeholder{color:var(--gris)}
 .vacio{text-align:center;padding:48px 16px}
 .vacio h3{margin:0 0 8px;font-family:"Krona Logo","Krona One",system-ui,sans-serif;font-size:1.05rem;font-weight:400;letter-spacing:.02em}.vacio p{margin:6px 0;color:var(--texto2)}.vacio small{color:var(--gris)}
 kbd{padding:1px 8px;border:1px solid var(--texto);border-radius:6px;font:inherit}
-.modal.aj,#m-controles,#m-top{width:min(560px,100%)}
-.modal>.tabs{margin:0 -24px;padding:0 24px}
-.modal .tabs+.cuerpo{padding-top:16px}
+.modal.aj,#m-controles,#m-top{width:min(540px,100%)}
+.modal{border-radius:10px}
+.modal::before,.modal::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--texto);pointer-events:none}
+.modal::before{top:-2px;left:-2px;border-right:0;border-bottom:0;border-top-left-radius:10px}
+.modal::after{bottom:-2px;right:-2px;border-left:0;border-top:0;border-bottom-right-radius:10px}
+.modal>.tabs{margin:0 -24px;padding:0 24px;gap:22px}
+.modal>.tabs button{flex:none;padding:12px 0;text-align:left;white-space:nowrap}
+#aj-tabs{counter-reset:n}
+#aj-tabs button{counter-increment:n}
+#aj-tabs button::before{content:counter(n,decimal-leading-zero);display:block;margin-bottom:2px;font-size:.68rem;font-weight:500;letter-spacing:.08em;color:var(--gris)}
+.modal .tabs+.cuerpo{padding-top:18px}
 .cuerpo{scrollbar-width:thin;scrollbar-color:var(--linea) transparent}
-.sub{margin:-6px 0 16px;color:var(--gris);font-size:.85rem}
-.bloque{margin-bottom:16px}
-.grupo{background:var(--campo);border:1px solid var(--linea);border-radius:14px;margin-bottom:14px;overflow:hidden}
-.grupo h3{margin:0;padding:12px 16px;font-size:.95rem;font-weight:700;border-bottom:1px solid var(--linea)}
-.fa{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 16px;border-bottom:1px solid var(--linea);cursor:pointer}
-.fa:last-child{border-bottom:0}
-.fa.v{display:block;cursor:default}
-.txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sub{margin:-6px 0 14px;color:var(--gris);font-size:.85rem}
+.bloque{margin-bottom:22px}
+.grupo{margin:0 0 24px}
+.grupo h3{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-family:"Krona Logo","Krona One",system-ui,sans-serif;font-size:.78rem;font-weight:400;letter-spacing:.04em}
+.grupo h3::after{content:"";flex:1;height:1px;background:var(--linea)}
+.fa,.cab,.tecla{display:grid;grid-template-columns:auto 1fr auto;column-gap:12px;align-items:start}
+.fa::after,.cab::after,.tecla::after{content:"";grid-column:2;grid-row:1;margin-top:.72em;border-bottom:1px dotted var(--gris);opacity:.45}
+.fa>.txt,.cab>.txt,.tecla>span{grid-column:1;grid-row:1}
+.fa>.int,.cab>.pill,.tecla>button{grid-column:3;grid-row:1}
+.fa{padding:11px 0;cursor:pointer}
+.fa.v{display:block;cursor:default;padding:11px 0 14px}
+.fa.v::after{content:none}
+.cab{margin-bottom:12px}
+.txt{display:flex;flex-direction:column;gap:3px;min-width:0}
 .txt b{font-weight:600;color:var(--texto)}
-.txt small{color:var(--gris);font-size:.8rem;line-height:1.35}
-.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.fa.v .cab{margin-bottom:14px}
-.pill{min-width:56px;padding:4px 10px;border-radius:999px;background:var(--hover);color:var(--texto);font-size:.82rem;text-align:center;font-variant-numeric:tabular-nums}
+.txt small{max-width:42ch;color:var(--gris);font-size:.8rem;line-height:1.35}
+.pill{font-family:"Krona Logo","Krona One",system-ui,sans-serif;font-size:.78rem;color:var(--texto);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill:empty{display:none}
-.int{-webkit-appearance:none;appearance:none;flex:none;width:42px;height:24px;margin:0;border-radius:12px;background:var(--linea);position:relative;cursor:pointer}
-.int::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--gris)}
-.int:checked{background:var(--texto)}
-.int:checked::after{left:21px;background:var(--fondo)}
-input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:6px;margin:0;border-radius:3px;cursor:pointer;background:linear-gradient(to right,var(--texto) var(--p,50%),var(--linea) var(--p,50%))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--texto);border:3px solid var(--modal);box-shadow:0 0 0 1px var(--linea)}
-input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--texto);border:3px solid var(--modal)}
+.int{-webkit-appearance:none;appearance:none;flex:none;width:40px;height:20px;margin:0;border-radius:2px;border:1px solid var(--gris);background:transparent;position:relative;cursor:pointer}
+.int::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:1px;background:var(--gris)}
+.int:checked{background:var(--texto);border-color:var(--texto)}
+.int:checked::after{left:22px;background:var(--fondo)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:20px;margin:0;border-radius:0;cursor:pointer;background:linear-gradient(var(--texto),var(--texto)) 0 6px/var(--p,50%) 2px no-repeat,linear-gradient(var(--linea),var(--linea)) 0 6px/100% 2px no-repeat,repeating-linear-gradient(90deg,var(--gris) 0 1px,transparent 1px 10%) 0 100%/100% 5px no-repeat}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:16px;margin:0;border:0;border-radius:1px;background:var(--texto)}
+input[type=range]::-moz-range-thumb{width:4px;height:16px;border:0;border-radius:1px;background:var(--texto)}
 input[type=range]::-moz-range-track{background:transparent}
-.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--campo);border:1px solid var(--linea)}
-.seg button{flex:1;padding:9px 8px;border:0;border-radius:9px;background:none;color:var(--gris);font-weight:600;cursor:pointer}
-.seg button.activa{background:var(--texto);color:var(--fondo)}
-.pie-modal{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;padding-top:14px;border-top:1px solid var(--linea);color:var(--gris);font-size:.82rem}
-.tecla{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--linea);color:var(--texto2)}
-.tecla:last-child{border-bottom:0}
-.tecla button{min-width:104px;padding:7px 12px;border-radius:8px;border:1px solid var(--linea);border-bottom-width:3px;background:var(--fondo);color:var(--texto);font-weight:700;cursor:pointer}
+.seg{position:relative;display:flex;padding:0;border:0;background:none}
+.seg::before{content:"";position:absolute;left:16.6%;right:16.6%;top:5px;height:1px;background:var(--linea)}
+.seg button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;padding:0;border:0;background:none;color:var(--gris);font-family:"Krona Logo","Krona One",system-ui,sans-serif;font-size:.72rem;letter-spacing:.04em;cursor:pointer}
+.seg button::before{content:"";width:11px;height:11px;border:1px solid var(--gris);background:var(--modal);transform:rotate(45deg)}
+.seg button.activa{background:none;color:var(--texto)}
+.seg button.activa::before{background:var(--texto);border-color:var(--texto)}
+.pie-modal{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px;padding-top:14px;border-top:1px solid var(--linea);color:var(--gris);font-size:.82rem}
+.tecla{align-items:center;padding:6px 0;color:var(--texto2)}
+.tecla::after{margin-top:0;align-self:center}
+.tecla button{min-width:96px;padding:6px 12px;border-radius:3px;border:1px solid var(--linea);border-bottom-width:3px;background:var(--fondo);color:var(--texto);font-weight:700;cursor:pointer}
 .tecla button.vacia{color:var(--gris);font-weight:500}
 .tecla button.esperando{border-color:var(--texto)}
 .tecla button.choque{color:#ff8a8a;border-color:#ff8a8a}
-.temp{margin:0;padding:10px 4px;font-size:.85rem;color:var(--gris)}
-.podio{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:end;gap:10px;padding:14px 0 18px}
-.pod{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;text-align:center}
-.pod .corona{width:24px;height:24px;color:var(--texto)}
-.pod .foto{position:relative;width:70px;height:70px;padding:3px;border-radius:50%;margin-bottom:8px;background:linear-gradient(135deg,var(--texto2),var(--gris))}
-.pod.p1 .foto{width:96px;height:96px;background:linear-gradient(135deg,var(--logo1),var(--logo2))}
-.pod.p3 .foto{background:linear-gradient(135deg,var(--gris),var(--linea))}
-.pod img{display:block;width:100%;height:100%;border-radius:50%}
-.pod .pos{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);min-width:24px;height:24px;padding:0 6px;border-radius:12px;display:grid;place-items:center;background:var(--texto);color:var(--fondo);font-size:.8rem;font-weight:700}
-.pod .nom{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
-.pod .xp{color:var(--gris);font-size:.82rem;font-variant-numeric:tabular-nums}
-#lista-top{max-height:min(32vh,290px)}
-.rank{display:grid;grid-template-columns:30px 38px 1fr auto;align-items:center;gap:12px;padding:9px 6px;border-bottom:1px solid var(--linea);color:var(--texto2);font-variant-numeric:tabular-nums}
-.rank .n{text-align:center;color:var(--gris)}
-.rank img,.rank .av{display:block;width:38px;height:38px;border-radius:50%}
-.rank .nm{display:flex;flex-direction:column;min-width:0;line-height:1.25}
-.rank .nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--texto)}
-.rank .nm small{color:var(--gris)}
-.rank .xp{font-weight:600;color:var(--texto)}
-.yo{margin-top:10px;padding:10px 12px;border:1px solid var(--linea);border-radius:12px;background:var(--hover)}
+.temp{margin:0;padding:12px 0 6px;font-size:.85rem;color:var(--gris)}
+#m-top .tabs button{font-size:.88rem}
+#lista-top{max-height:min(46vh,410px);padding-right:6px}
+.ft{position:relative;display:grid;grid-template-columns:44px 40px 1fr auto;align-items:center;gap:12px;padding:10px 0 12px;color:var(--texto2);font-variant-numeric:tabular-nums}
+.ft::before{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--linea)}
+.ft::after{content:"";position:absolute;left:0;bottom:0;width:var(--w,0);height:2px;background:var(--gris)}
+.ft.top3{grid-template-columns:52px 52px 1fr auto;padding:16px 0 18px}
+.ft.top3::after{background:linear-gradient(90deg,var(--logo1),var(--logo2))}
+.ft .num{font-family:"Krona Logo","Krona One",system-ui,sans-serif;font-size:.9rem;color:var(--gris)}
+.ft.top3 .num{font-size:1.9rem;line-height:1;padding-bottom:.2em;background:linear-gradient(180deg,var(--logo1),var(--logo2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ft .av{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--linea)}
+.ft.top3 .av{width:52px;height:52px}
+.ft .nm{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.ft .nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:var(--texto)}
+.ft.top3 .nm b{font-size:1.15rem}
+.ft .nm small{color:var(--gris)}
+.ft .xp{font-family:"Krona Logo","Krona One",system-ui,sans-serif;font-size:.82rem;color:var(--texto)}
+.ft.yo{margin-top:10px;padding:12px 0 12px;border-top:1px solid var(--texto)}
+.ft.yo::before,.ft.yo::after{display:none}
+.ft.yo .num{font-size:.66rem;letter-spacing:.06em}
 #fps{position:fixed;top:14px;left:14px;z-index:15;padding:6px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--linea);font-size:.8rem;font-variant-numeric:tabular-nums}
 body.sin-arena .arena{display:none}
 body.ligero .panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--modal)}
@@ -305,10 +320,9 @@ html,body{overflow-y:auto}
     <div class="tabs" id="temporadas"><button>All seasons</button><button class="activa">Season 1</button></div>
     <div class="tabs" id="modos"><button class="activa">Total</button><button>FFA</button><button>Ultrasplit</button><button>Megasplit</button><button>FinitSplit</button><button>Self feed</button></div>
     <p class="temp" id="top-fecha"></p>
-    <div class="podio" id="podio"></div>
     <div class="cuerpo" id="lista-top"></div>
-    <div class="rank yo" id="top-yo"></div>
-    <p class="temp">Sample leaderboard with illustrated avatars, until the game is online.</p>
+    <div class="ft yo" id="top-yo"></div>
+    <p class="temp">Sample leaderboard with generated avatars, until the game is online.</p>
   </section>
 </div>
 <div id="fps" hidden></div>
@@ -583,7 +597,7 @@ function dibujarArena() {
     cx.fillStyle = "rgba(" + rgb + "," + (.05 * k) + ")"; cx.fill();
     cx.lineWidth = Math.max(1.5, c.r * .035); cx.strokeStyle = "rgba(" + rgb + "," + (.1 * k) + ")"; cx.stroke();
   });
-  const tonos = ["99,102,241", "236,72,153", "16,185,129", "245,158,11", "6,182,212", "239,68,68", "168,85,247", "132,204,22"];
+  const tonos = ["99,102,241", "236,72,153", "16,185,129", "56,189,248", "6,182,212", "239,68,68", "168,85,247", "132,204,22"];
   for (let i = 0, n = Math.round(w * h / 9000); i < n; i++) {
     let x = 0, y = 0, fuera = false;
     for (let t = 0; t < 12 && !fuera; t++) {
@@ -663,40 +677,37 @@ pintarTeclas();
 // Top (sample data)
 const JUG = [["Nyx", "ART"], ["Orion", "LNA"], ["Selene", "ART"], ["Kaito", "RYU"], ["Mira", ""], ["Tarek", "DNE"], ["Luna_Vex", "LNA"], ["Zephyr", ""], ["Kora", "RYU"], ["Dante", "DNE"], ["Aiko", "ART"], ["Rafa", ""], ["Nova", "LNA"], ["Blitz", ""], ["Elio", "RYU"]];
 const BASEXP = [48210, 41880, 37425, 33960, 30512, 27844, 25190, 22731, 20364, 18052, 15927, 13640, 11208, 9415, 7320];
+const AVP = [["#22d3ee", "#6366f1"], ["#f472b6", "#7c3aed"], ["#a3e635", "#16a34a"], ["#fb7185", "#be123c"], ["#38bdf8", "#1e40af"], ["#c084fc", "#4c1d95"], ["#2dd4bf", "#0f766e"], ["#e879f9", "#86198f"], ["#818cf8", "#312e81"], ["#4ade80", "#15803d"], ["#f87171", "#7f1d1d"], ["#67e8f9", "#155e75"], ["#d4d4d8", "#52525b"], ["#a78bfa", "#5b21b6"], ["#5eead4", "#134e4a"]];
 const sr = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const fmt = (n) => n.toLocaleString("en-US");
-function avatar(i) {
-  const h1 = (i * 47 + 20) % 360, h2 = (h1 + 40) % 360, est = i % 3;
-  const piel = ["#f1c9a5", "#e0ac84", "#c68642", "#8d5524", "#f5d7bd"][i % 5], pelo = ["#2b2320", "#5a3825", "#caa66a", "#1b1b1f", "#7a2e2e"][(i * 3) % 5];
-  const atras = est === 1 ? '<path d="M19 28c0-11 5-16 13-16s13 5 13 16v15H19z" fill="' + pelo + '"/>' : "";
-  const moño = est === 2 ? '<circle cx="32" cy="11" r="5" fill="' + pelo + '"/>' : "";
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(' + h1 + ' 70% 58%)"/><stop offset="1" stop-color="hsl(' + h2 + ' 70% 36%)"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/>' + atras + moño + '<path d="M8 64c2-14 12-20 24-20s22 6 24 20z" fill="hsl(' + h2 + ' 35% 20%)"/><circle cx="32" cy="27" r="11" fill="' + piel + '"/><path d="M20.5 26c0-8 5-12.500 11.500-12.500s11.500 4.500 11.500 12.500c-3-4-7-5-11.500-5s-8.500 1-11.500 5z" fill="' + pelo + '"/></svg>';
-  return "data:image/svg+xml," + encodeURIComponent(svg);
+function avatarFondo(i) {
+  const a = AVP[i % AVP.length][0], b = AVP[i % AVP.length][1];
+  return [
+    "radial-gradient(circle at 32% 28%," + a + "," + b + " 72%)",
+    "conic-gradient(from 40deg," + a + "," + b + "," + a + ")",
+    "linear-gradient(90deg," + a + " 50%," + b + " 50%)",
+    "repeating-linear-gradient(45deg," + a + " 0 7px," + b + " 7px 14px)",
+    "radial-gradient(circle," + b + " 0 30%," + a + " 32% 52%," + b + " 54% 72%," + a + " 74%)",
+    "radial-gradient(circle at 74% 50%,var(--modal) 0 38%,transparent 39%),linear-gradient(135deg," + a + "," + b + ")"
+  ][i % 6];
 }
 function pintarTop() {
   const m = [...$("modos").children].findIndex((b) => b.classList.contains("activa"));
   const t = [...$("temporadas").children].findIndex((b) => b.classList.contains("activa"));
   $("top-fecha").textContent = t === 0 ? "All time" : "Nov 1 – Nov 30, 2026 · Ends in 2 days";
   const lista = JUG.map((j, i) => ({ i: i, nombre: j[0], tag: j[1], xp: Math.round(BASEXP[i] * (m ? 0.35 + sr(m * 31 + i) * 0.8 : 1) * (t === 0 ? 5.4 : 1)) })).sort((a, b) => b.xp - a.xp);
-  const pod = $("podio"); pod.innerHTML = "";
-  [1, 0, 2].forEach((r) => {
-    const j = lista[r], d = document.createElement("div"); d.className = "pod p" + (r + 1);
-    d.innerHTML = (r === 0 ? '<svg class="corona" viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>' : "") + '<div class="foto"><img alt=""><span class="pos"></span></div><span class="nom"></span><span class="xp"></span>';
-    const im = d.querySelector("img"); im.src = avatar(j.i); im.alt = "Profile photo of " + j.nombre;
-    d.querySelector(".pos").textContent = r + 1; d.querySelector(".nom").textContent = j.nombre; d.querySelector(".xp").textContent = fmt(j.xp) + " XP";
-    pod.appendChild(d);
-  });
   const ul = $("lista-top"); ul.innerHTML = "";
-  lista.slice(3).forEach((j, k) => {
-    const f = document.createElement("div"); f.className = "rank";
-    f.innerHTML = '<span class="n"></span><img alt=""><span class="nm"><b></b><small></small></span><span class="xp"></span>';
-    f.querySelector(".n").textContent = k + 4;
-    const im = f.querySelector("img"); im.src = avatar(j.i); im.alt = "Profile photo of " + j.nombre;
+  lista.forEach((j, k) => {
+    const f = document.createElement("div"); f.className = "ft" + (k < 3 ? " top3" : "");
+    f.style.setProperty("--w", Math.round(j.xp / lista[0].xp * 100) + "%");
+    f.innerHTML = '<span class="num"></span><span class="av" role="img"></span><span class="nm"><b></b><small></small></span><span class="xp"></span>';
+    f.querySelector(".num").textContent = k + 1;
+    const av = f.querySelector(".av"); av.style.background = avatarFondo(j.i); av.setAttribute("aria-label", "Profile picture of " + j.nombre);
     f.querySelector("b").textContent = j.nombre; f.querySelector("small").textContent = j.tag ? "[" + j.tag + "]" : "No clan";
     f.querySelector(".xp").textContent = fmt(j.xp) + " XP"; ul.appendChild(f);
   });
   const yo = $("top-yo");
-  yo.innerHTML = '<span class="n">—</span><span class="av"></span><span class="nm"><b></b><small>Unranked</small></span><span class="xp">0 XP</span>';
+  yo.innerHTML = '<span class="num">YOU</span><span class="av"></span><span class="nm"><b></b><small>Unranked</small></span><span class="xp">0 XP</span>';
   yo.querySelector(".av").style.background = todas()[skin][1];
   yo.querySelector("b").textContent = $("apodo").value.trim() || "Guest";
 }
