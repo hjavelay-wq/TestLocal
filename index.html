@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--vineta:rgba(0,0,0,.65);--est-op:1;--estrella:255,255,255;--logo1:#fff;--logo2:#767676;--glow:38%;--sombra:rgba(0,0,0,.3);--fondo:#050505;--panel:rgba(255,255,255,.04);--modal:#131313;--campo:rgba(255,255,255,.04);--linea:rgba(255,255,255,.1);--texto:#f2f2f2;--texto2:#c4c4c4;--gris:#8a8a8a;--hover:rgba(255,255,255,.07);--rej:rgba(255,255,255,.04);--orbe:.26;--anillo:rgba(255,255,255,.07)}
-:root[data-tema="grafito"]{--fondo:#1c1c1f;--panel:rgba(255,255,255,.05);--modal:#26262a;--linea:rgba(255,255,255,.12);--gris:#9a9a9f;--orbe:.22;--anillo:rgba(255,255,255,.09)}
-:root[data-tema="claro"]{--vineta:rgba(255,255,255,.4);--est-op:.8;--estrella:30,30,30;--logo1:#161616;--logo2:#9c9c9c;--glow:16%;--sombra:rgba(0,0,0,.12);--fondo:#ececec;--panel:rgba(255,255,255,.72);--modal:#fafafa;--campo:rgba(0,0,0,.04);--linea:rgba(0,0,0,.12);--texto:#121212;--texto2:#3a3a3a;--gris:#6a6a6a;--hover:rgba(0,0,0,.06);--rej:rgba(0,0,0,.06);--orbe:.18;--anillo:rgba(0,0,0,.08)}
+:root{--campo-gris:#1e1e20;--campo-gris-f:#2a2a2d;--vineta:rgba(0,0,0,.65);--est-op:1;--estrella:255,255,255;--logo1:#fff;--logo2:#767676;--glow:38%;--sombra:rgba(0,0,0,.3);--fondo:#050505;--panel:rgba(255,255,255,.04);--modal:#131313;--campo:rgba(255,255,255,.04);--linea:rgba(255,255,255,.1);--texto:#f2f2f2;--texto2:#c4c4c4;--gris:#8a8a8a;--hover:rgba(255,255,255,.07);--rej:rgba(255,255,255,.04);--orbe:.26;--anillo:rgba(255,255,255,.07)}
+:root[data-tema="grafito"]{--campo-gris:#2f2f34;--campo-gris-f:#3b3b41;--fondo:#1c1c1f;--panel:rgba(255,255,255,.05);--modal:#26262a;--linea:rgba(255,255,255,.12);--gris:#9a9a9f;--orbe:.22;--anillo:rgba(255,255,255,.09)}
+:root[data-tema="claro"]{--campo-gris:#dcdcdc;--campo-gris-f:#cfcfcf;--vineta:rgba(255,255,255,.4);--est-op:.8;--estrella:30,30,30;--logo1:#161616;--logo2:#9c9c9c;--glow:16%;--sombra:rgba(0,0,0,.12);--fondo:#ececec;--panel:rgba(255,255,255,.72);--modal:#fafafa;--campo:rgba(0,0,0,.04);--linea:rgba(0,0,0,.12);--texto:#121212;--texto2:#3a3a3a;--gris:#6a6a6a;--hover:rgba(0,0,0,.06);--rej:rgba(0,0,0,.06);--orbe:.18;--anillo:rgba(0,0,0,.08)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden}
@@ -32,7 +32,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--texto);outline-
 .logo .a{width:.9em;height:.763em;margin-right:.04em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100L38 0H62L100 100H79L50 26L21 100Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100L38 0H62L100 100H79L50 26L21 100Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .logo .pt{margin-left:.42em}
 @supports (color:color-mix(in srgb,red,blue)){
-.logo{filter:drop-shadow(0 0 20px color-mix(in srgb,var(--halo,#fff) var(--glow),transparent))}
 .logo .l{--c:color-mix(in srgb,var(--logo1),var(--logo2) calc(var(--t)*100%));color:transparent;background-image:linear-gradient(180deg,var(--c) 0%,var(--c) 40%,color-mix(in srgb,var(--c) 56%,#000) 54%,color-mix(in srgb,var(--c) 84%,#000) 100%);-webkit-background-clip:text;background-clip:text}
 .logo .a{-webkit-background-clip:border-box;background-clip:border-box}
 }
@@ -62,7 +61,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--texto);outline-
 .hero-caja{position:relative;width:min(250px,30vh);margin:0 auto 28px}
 .hero{display:block;position:relative;width:100%;margin:0;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
 .hero span{display:block}
-.halo{position:absolute;inset:-38%;pointer-events:none;border-radius:50%;background:radial-gradient(circle,var(--halo,#fff),transparent 62%);opacity:.34;filter:blur(18px)}
 .celula{position:relative;width:100%;aspect-ratio:1;border-radius:50%;border:3px solid rgba(255,255,255,.22)}
 .centro form{position:relative}
 .hero:hover .celula{border-color:rgba(255,255,255,.5)}
@@ -103,7 +101,7 @@ input::placeholder{color:var(--gris)}
 .skin .ok svg{width:14px;height:14px}
 #m-skins .cuerpo{max-height:min(54vh,430px)}
 .pie{margin:0;padding-top:10px;text-align:center;font-size:.78rem;color:var(--gris)}
-#velo{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#velo{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .modal{position:relative;width:min(440px,100%);max-height:86vh;background:var(--modal);border:1px solid var(--linea);border-radius:18px;padding:24px;display:flex;flex-direction:column}
 .modal.ancha{width:min(720px,100%)}
 .modal h2{margin:0 0 16px;font-family:"Krona Logo","Krona One",system-ui,sans-serif;font-size:1.2rem;font-weight:400;letter-spacing:.02em;line-height:1.2}
@@ -194,9 +192,7 @@ input[type=range]::-moz-range-track{background:transparent}
 #fps{position:fixed;top:14px;left:14px;z-index:15;padding:6px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--linea);font-size:.8rem;font-variant-numeric:tabular-nums}
 body.sin-arena .arena{display:none}
 body.ligero .panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--modal)}
-body.ligero #velo{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.72)}
-body.ligero .halo{display:none}
-body.ligero .logo{filter:none}
+body.ligero #velo{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.5)}
 #regiones{position:relative}
 #regiones button.activa{border-bottom-color:transparent}
 .barra-tab{position:absolute;left:0;bottom:0;height:2px;width:calc(100% / var(--n,2));background:var(--texto);transform:translateX(calc(var(--i,0) * 100%));transition:transform .3s cubic-bezier(.4,0,.2,1)}
@@ -222,6 +218,8 @@ body.ligero .logo{filter:none}
 body.sin-efectos .barra-tab,body.sin-efectos .marcador{transition:none}
 body.sin-efectos #lista-salas li.entra,body.sin-efectos #apodo.sacude,body.sin-efectos .hero-caja.pulso .celula{animation:none}
 body.sin-efectos .onda-clic,body.sin-efectos .hero-caja.pulso::before,body.sin-efectos .hero-caja.pulso::after{display:none}
+#apodo,#etiqueta,.boton.ojo{background:var(--campo-gris);border-color:var(--linea)}
+#apodo:focus,#etiqueta:focus,.boton.ojo:hover{background:var(--campo-gris-f)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:20;max-width:90vw;padding:10px 16px;border-radius:10px;background:var(--texto);color:var(--fondo);opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.ver{opacity:1}
 @media (max-width:1060px),(max-height:640px){
@@ -259,7 +257,7 @@ html,body{overflow-y:auto}
     </section>
 
     <section class="centro" aria-label="Player">
-      <div class="hero-caja" id="hero-caja"><span class="halo"></span><button class="hero" id="hero" type="button" data-modal="m-skins" aria-label="Choose skin" title="Choose skin"><span class="celula" id="previa"></span><span class="editar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span></button></div>
+      <div class="hero-caja" id="hero-caja"><button class="hero" id="hero" type="button" data-modal="m-skins" aria-label="Choose skin" title="Choose skin"><span class="celula" id="previa"></span><span class="editar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span></button></div>
       <form id="formulario" autocomplete="off">
         <div class="fila datos">
           <input id="apodo" type="text" maxlength="16" placeholder="Nickname" aria-label="Nickname">
